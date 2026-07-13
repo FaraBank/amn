@@ -2,6 +2,7 @@ services:
   api:
     image: ghcr.io/farabank/api:latest
     container_name: fb__admin__api
+    platform: linux/amd64
     restart: always
     ports:
       - "20000:8080"
