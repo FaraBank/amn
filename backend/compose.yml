@@ -1,6 +1,6 @@
 services:
   api:
-    image: ghcr.io/farabank/api:latest
+    image: ghcr.io/farabank/api:57
     container_name: fb__admin__api
     restart: always
     ports:
@@ -13,28 +13,21 @@ services:
       kc:
         condition: service_healthy
     environment:
+      - ASPNETCORE_ENVIRONMENT=DockerDevelopment
+      - CorsConfig__Origins__0=http://localhost:5173
+      - CorsConfig__Methods__0=*
+      - CorsConfig__Headers__0=*
       - NHibernateExtendedConfig__ConnectionString=Server=pgdb;Port=5432;Database=fb;uid=fb_dml_api;pwd=${PGDB_FB_DML_API_PWD}
-      - OAuth2Config__PublicUrl=http://localhost:9999/realms/fb
+      - OAuth2Config__PublicUrl=http://localhost:19999/realms/fb
       - OAuth2Config__PrivateUrl=http://kc:8080/realms/fb
       - OAuth2Config__HealthUrl=http://kc:8080/health/ready
-      - ASPNETCORE_ENVIRONMENT=DockerDevelopment
-
-      # -----------------------------
-      # OpenSearch settings
-      # -----------------------------
       - OpenSearchConfig__HealthUrl=https://os:9200/_cluster/health
-
-      # -----------------------------
-      # OpenSearch / Serilog settings
-      # -----------------------------
       - Serilog__WriteTo__1__Name=OpenSearch
       - Serilog__WriteTo__1__Args__nodeUris=https://os:9200
       - Serilog__WriteTo__1__Args__indexFormat=fb-api-logs-{0:yyyy.MM.dd}
       - Serilog__WriteTo__1__Args__emitEventFailure=WriteToSelfLog
       - Serilog__WriteTo__1__Args__autoRegisterTemplate=true
-      - "Serilog__WriteTo__1__Args__connection=No1.OpenSearchCommons.OpenSearchClientCertificateHttpConnection, No1.OpenSearchCommons"
-
-      # Storage
+      - Serilog__WriteTo__1__Args__connection=No1.OpenSearchCommons.OpenSearchClientCertificateHttpConnection, No1.OpenSearchCommons
       - StorageConfig__ServiceUrl=http://fb-sw-s3:8333
       - StorageConfig__AccessKey=FILE_S3_KEY
       - StorageConfig__SecretKey=SECRET33
