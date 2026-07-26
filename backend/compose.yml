@@ -1,44 +1,16 @@
 services:
-  api:
-    image: ghcr.io/farabank/api:57
-    container_name: fb__admin__api
-    platform: linux/amd64
+  apidev:
+    image: ghcr.io/farabank/apidev:57
+    container_name: fb__admin__fb_ap
     restart: always
-    ports:
-      - "20000:8080"
     depends_on:
       pgdb:
         condition: service_healthy
-      os:
+      oseg:
         condition: service_healthy
-      kc:
-        condition: service_healthy
-    environment:
-      - ASPNETCORE_ENVIRONMENT=DockerDevelopment
-      - CorsConfig__Origins__0=http://localhost:5173
-      - CorsConfig__Methods__0=*
-      - CorsConfig__Headers__0=*
-      - NHibernateExtendedConfig__ConnectionString=Server=pgdb;Port=5432;Database=fb;uid=fb_dml_api;pwd=${PGDB_FB_DML_API_PWD}
-      - OAuth2Config__PublicUrl=http://localhost:19999/realms/fb
-      - OAuth2Config__PrivateUrl=http://kckc:8080/realms/fb
-      - OAuth2Config__HealthUrl=http://kckc:8080/health/ready
-      - OpenSearchConfig__HealthUrl=https://oseg:9200/_cluster/health
-      - Serilog__WriteTo__1__Name=OpenSearch
-      - Serilog__WriteTo__1__Args__nodeUris=https://oseg:9200
-      - Serilog__WriteTo__1__Args__indexFormat=fb-api-logs-{0:yyyy.MM.dd}
-      - Serilog__WriteTo__1__Args__emitEventFailure=WriteToSelfLog
-      - Serilog__WriteTo__1__Args__autoRegisterTemplate=true
-      - Serilog__WriteTo__1__Args__connection=No1.OpenSearchCommons.OpenSearchClientCertificateHttpConnection, No1.OpenSearchCommons
-      - StorageConfig__ServiceUrl=http://fb-sw-s3:8333
-      - StorageConfig__AccessKey=FILE_S3_KEY
-      - StorageConfig__SecretKey=SECRET33
-    volumes:
-      - ./dc/os/.tls/root-ca.pem:/usr/share/opensearch/config/root-ca.pem
-      - ./dc/os/.tls/client.pem:/usr/share/opensearch/config/client.pem
-      - ./dc/os/.tls/client-key.pem:/usr/share/opensearch/config/client-key.pem
-      - ./dc/ap/.files/secured:/host/files/secured/
-      - ./dc/ap/.files/direct:/host/files/direct/
-
+    ports:
+      - "20000:8080"
+  
   sw-mt:
     image: chrislusf/seaweedfs:latest
     container_name: fb__admin__sw_master
@@ -69,11 +41,10 @@ services:
     hostname: fb-sw-s3
     command: s3 -filer=sw-fl:8888
     environment:
-    - AWS_ACCESS_KEY_ID=FILE_S3_KEY
-    - AWS_SECRET_ACCESS_KEY=SECRET33
+      - AWS_ACCESS_KEY_ID=FILE_S3_KEY
+      - AWS_SECRET_ACCESS_KEY=SECRET33
     depends_on:
       - sw-fl
-
   pgdb:
     image: ghcr.io/farabank/pgxdb:dev
     container_name: fb__admin__pg_db
@@ -88,7 +59,7 @@ services:
     container_name: fb__admin__pg_ui
     restart: always
     ports:
-      - "39998:80"
+      - "29998:80"
     depends_on:
       pgdb:
         condition: service_healthy
@@ -97,7 +68,7 @@ services:
     container_name: fb__admin__kc_eg
     restart: always
     ports:
-      - "39999:8080"
+      - "29999:8080"
     depends_on:
       pgdb:
         condition: service_healthy
@@ -106,13 +77,13 @@ services:
     container_name: fb__admin__os_eg
     restart: always
     ports:
-      - "39996:9200"
-      - "39995:9600"
+      - "29996:9200"
+      - "29995:9600"
     depends_on:
       pgdb:
         condition: service_healthy
     healthcheck:
-      test: ["CMD", "curl", "-u", "admin:${OS_EG_PWD}", "-k", "https://localhost:9200",]
+      test: ["CMD", "curl", "-k", "https://localhost:9200",]
       interval: 30s
       timeout: 10s
       retries: 12
@@ -122,7 +93,10 @@ services:
     container_name: fb__admin__os_ui
     restart: always
     ports:
-      - "39997:5601"
+      - "29997:5601"
     depends_on:
       oseg:
         condition: service_healthy
+volumes:
+  sw_vl:
+    name: fb__admin__sw_vl
