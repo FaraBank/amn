@@ -3,6 +3,8 @@ services:
     image: ghcr.io/farabank/apidev:57
     container_name: fb__admin__fb_ap
     restart: always
+    environment:
+      - OAuth2Config__PublicUrl=http://localhost:29999/realms/fb
     depends_on:
       pgdb:
         condition: service_healthy
