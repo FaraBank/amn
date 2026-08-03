@@ -1,4 +1,4 @@
-import { DataProvider } from "react-admin";
+import type { DataProvider, RaRecord, GetOneParams, GetOneResult } from "react-admin";
 import { Configuration, FilePatternProtectedApi } from "./api/gen/pro";
 import { keycloakClient } from "./AuthProvider";
 
@@ -26,8 +26,32 @@ export const dataProvider: DataProvider = {
 			total: result.count ?? 0
 		}
 	},
-	getOne: async(reource, params) => {
-		var result = await api.v1ProtectedFilePatternsGet();
-		return result?.items[0] as unknown as any ?? {};
-	}
+
+	getOne: async <RecordType extends RaRecord = any>(
+        resource: string,
+        params: GetOneParams<RecordType>
+    ): Promise<GetOneResult<RecordType>> => {
+        const result = await api.v1ProtectedFilePatternsGlobalIdGet({
+            globalId: String(params.id)
+        });
+
+        if (!result.globalID) {
+            throw new Error("Missing globalID");
+        }
+
+        return {
+            data: {
+                id: result.globalID,
+                ...result
+            } as RecordType
+        };
+    },
+
+	getMany: async () => ({ data: [] }),
+    getManyReference: async () => ({ data: [], total: 0 }),
+    create: async () => ({ data: {} as any }),
+    update: async () => ({ data: {} as any }),
+    updateMany: async () => ({ data: [] }),
+    delete: async () => ({ data: {} as any }),
+    deleteMany: async () => ({ data: [] })
 }

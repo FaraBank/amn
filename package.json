@@ -4,9 +4,9 @@
   "scripts": {
     "gen-pro": "rimraf src/api/gen/pro && npx @openapitools/openapi-generator-cli generate -i http://localhost:20000/swagger/Version1Protected/swagger.json -g typescript-fetch -o src/api/gen/pro",
     "gen-pub": "rimraf src/api/gen/pub && npx @openapitools/openapi-generator-cli generate -i http://localhost:20000/swagger/Version1Public/swagger.json -g typescript-fetch -o src/api/gen/pub",
-    "dev": "vite",
-    "build": "vite build",
-    "serve": "vite preview",
+    "dev": "tsc --build --noEmit && vite",
+    "build": "tsc --build --noEmit && vite build",
+    "serve": "tsc --build --noEmit && vite preview",
     "type-check": "tsc --noEmit",
     "lint": "eslint --fix --ext .js,.jsx,.ts,.tsx ./src",
     "format": "prettier --write ./src"
