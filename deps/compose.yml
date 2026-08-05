@@ -5,6 +5,7 @@ services:
     restart: always
     environment:
       - OAuth2Config__PublicUrl=http://localhost:29999/realms/fb
+      - NHibernateExtendedConfig__MappingsExportFolder=
     depends_on:
       pgdb:
         condition: service_healthy

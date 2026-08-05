@@ -2,8 +2,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "gen-pro": "rimraf src/api/gen/pro && npx @openapitools/openapi-generator-cli generate -i http://localhost:20000/swagger/Version1Protected/swagger.json -g typescript-fetch -o src/api/gen/pro",
-    "gen-pub": "rimraf src/api/gen/pub && npx @openapitools/openapi-generator-cli generate -i http://localhost:20000/swagger/Version1Public/swagger.json -g typescript-fetch -o src/api/gen/pub",
+    "proapigen": "rimraf src/api/gen/pro && npx @openapitools/openapi-generator-cli generate -i http://localhost:10000/swagger/Version1Protected/swagger.json -g typescript-fetch -o src/api/gen/pro",
+    "pubapigen": "rimraf src/api/gen/pub && npx @openapitools/openapi-generator-cli generate -i http://localhost:10000/swagger/Version1Public/swagger.json -g typescript-fetch -o src/api/gen/pub",
     "dev": "tsc --build --noEmit && vite",
     "build": "tsc --build --noEmit && vite build",
     "serve": "tsc --build --noEmit && vite preview",

@@ -1,9 +1,5 @@
-import Keycloak, {
-	KeycloakConfig,
-	KeycloakTokenParsed,
-	KeycloakInitOptions,
-} from 'keycloak-js';
-import { keycloakAuthProvider, httpClient, LoginPage } from 'ra-keycloak';
+import Keycloak, { KeycloakConfig, KeycloakTokenParsed, KeycloakInitOptions } from "keycloak-js";
+import { keycloakAuthProvider, httpClient, LoginPage } from "ra-keycloak";
 
 const config: KeycloakConfig = {
 	url: import.meta.env.VITE_KEYCLOAK_URL,
@@ -15,7 +11,7 @@ const config: KeycloakConfig = {
 const initOptions: KeycloakInitOptions = {
 	// Optional: makes Keycloak check that a user session already exists when it initializes
 	// and immediately consider the user as authenticated if one exists.
-    onLoad: 'login-required',
+	onLoad: "login-required",
 	// Optional: makes Keycloak check that a user session already exists when it initializes and redirect them to the Keycloak login page if not.
 	// It's not necessary with react-admin as it already has a process for that (authProvider.checkAuth)
 	// onLoad: 'login-required',
@@ -28,8 +24,8 @@ const getPermissions = (decoded: KeycloakTokenParsed) => {
 	if (!roles) {
 		return false;
 	}
-	if (roles.includes('admin')) return 'admin';
-	if (roles.includes('user')) return 'user';
+	if (roles.includes("admin")) return "admin";
+	if (roles.includes("user")) return "user";
 	return false;
 };
 
