@@ -1,21 +1,14 @@
-import { Admin, ListGuesser, Resource, ShowGuesser } from "react-admin";
+import { Admin, ListGuesser, Resource, EditGuesser } from "react-admin";
 import { Layout } from "./Layout";
 import { dataProvider } from "./DataProvider";
 import { authProvider } from "./AuthProvider";
 import { FilePatternList } from "./FilePatterns/FilePatternsList";
 import { FilePatternDetails } from "./FilePatterns/FilePatternDetails";
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-
-const queryClient = new QueryClient({
-	defaultOptions: {
-		mutations: {
-			retry: false,
-		},
-	},
-});
+import { FilePatternEdit } from "./FilePatterns/FilePatternEdit";
+import { FilePatternCreate } from "./FilePatterns/FilePatternCreate";
 
 export const App = () => (
-	<Admin authProvider={authProvider} dataProvider={dataProvider} layout={Layout} queryClient={queryClient}>
-		<Resource name="patterns" list={FilePatternList} show={FilePatternDetails} />
+	<Admin authProvider={authProvider} dataProvider={dataProvider} layout={Layout}>
+		<Resource name="File Patterns" list={FilePatternList} show={FilePatternDetails} edit={FilePatternEdit} create={FilePatternCreate} />
 	</Admin>
 );

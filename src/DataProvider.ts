@@ -1,5 +1,5 @@
 import type { DataProvider, RaRecord, GetOneParams, GetOneResult, DeleteParams, DeleteManyParams } from "react-admin";
-import { Configuration, FilePatternProtectedApi } from "./api/gen/pro";
+import { Configuration, FilePatternProtectedApi, FilePatternProtectedParam, UploadedFileDownloadMode } from "./api/gen/pro";
 import { keycloakClient } from "./AuthProvider";
 
 const config = new Configuration({
@@ -47,8 +47,42 @@ export const dataProvider: DataProvider = {
 
 	getMany: async () => ({ data: [] }),
 	getManyReference: async () => ({ data: [], total: 0 }),
-	create: async () => ({ data: {} as any }),
-	update: async () => ({ data: {} as any }),
+	create: async <RecordType extends RaRecord = any>(resource, params) => {
+		var persistParams: FilePatternProtectedParam = {
+			globalID: null,
+			downloadMode: params.data.downloadMode as UploadedFileDownloadMode,
+			entityType: params.data.entityType,
+			propertyName: params.data.propertyName,
+			extensions: params.data.extensions,
+			maxLength: params.data.maxLength,
+			authorizationExpression: params.data.authorizationExpression,
+		};
+		var persisted = await api.v1ProtectedFilePatternsPost({ filePatternProtectedParam: persistParams })
+		return {
+			data: {
+				id: persisted.globalID,
+				...persisted
+			} as RecordType,
+		};
+	},
+	update: async <RecordType extends RaRecord = any>(resource, params) => {
+		var persistParams: FilePatternProtectedParam = {
+			globalID: String(params.id),
+			downloadMode: params.data.downloadMode as UploadedFileDownloadMode,
+			entityType: params.data.entityType,
+			propertyName: params.data.propertyName,
+			extensions: params.data.extensions,
+			maxLength: params.data.maxLength,
+			authorizationExpression: params.data.authorizationExpression,
+		};
+		var persisted = await api.v1ProtectedFilePatternsPost({ filePatternProtectedParam: persistParams })
+		return {
+			data: {
+				id: persisted.globalID,
+				...persisted
+			} as RecordType,
+		};
+	},
 	updateMany: async () => ({ data: [] }),
 	delete: async <RecordType extends RaRecord = any>(resource: string, { id, previousData }: DeleteParams<RecordType>) => {
 		const result = await api.v1ProtectedFilePatternsGlobalIdDelete({ globalId: String(id) });
@@ -64,7 +98,7 @@ export const dataProvider: DataProvider = {
 		try {
 			console.trace("deleteMany called", ids);
 			console.log(`Checking if delete is allowed: ${ids} for resource ${resource}`);
-			
+
 			if (deleting) {
 				console.log(`Delete is NOT allowed: ${ids} for resource ${resource}`);
 				return { data: ids };
