@@ -1,4 +1,4 @@
-import { DataTable, List } from "react-admin";
+import { DataTable, List, DeleteButton, BulkDeleteButton } from "react-admin";
 
 export const FilePatternList = () => (
 	<List>
@@ -7,6 +7,9 @@ export const FilePatternList = () => (
 			<DataTable.Col source="downloadMode" label="Download Mode" />
 			<DataTable.Col source="key" />
 			<DataTable.Col source="extensions" label="Extensions" />
+			<DataTable.Col>
+				<DeleteButton mutationMode="pessimistic" />
+			</DataTable.Col>
 		</DataTable>
 	</List>
 );

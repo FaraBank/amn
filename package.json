@@ -2,8 +2,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "proapigen": "rimraf src/api/gen/pro && npx @openapitools/openapi-generator-cli generate -i http://localhost:10000/swagger/Version1Protected/swagger.json -g typescript-fetch -o src/api/gen/pro",
-    "pubapigen": "rimraf src/api/gen/pub && npx @openapitools/openapi-generator-cli generate -i http://localhost:10000/swagger/Version1Public/swagger.json -g typescript-fetch -o src/api/gen/pub",
+    "protected": "rimraf src/api/gen/pro && npx @openapitools/openapi-generator-cli generate -i http://localhost:10000/swagger/Version1Protected/swagger.json -g typescript-fetch -o src/api/gen/pro",
+    "public": "rimraf src/api/gen/pub && npx @openapitools/openapi-generator-cli generate -i http://localhost:10000/swagger/Version1Public/swagger.json -g typescript-fetch -o src/api/gen/pub",
     "dev": "tsc --build --noEmit && vite",
     "build": "tsc --build --noEmit && vite build",
     "serve": "tsc --build --noEmit && vite preview",
@@ -16,6 +16,7 @@
     "@emotion/styled": "^11.14.0",
     "@mui/icons-material": "^7.0.1",
     "@mui/material": "^7.0.1",
+    "@tanstack/react-query-devtools": "^5.101.4",
     "ra-data-simple-rest": "^5.15.0",
     "ra-keycloak": "^2.0.0",
     "react": "^19.0.0",

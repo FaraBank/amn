@@ -1,4 +1,4 @@
-import type { DataProvider, RaRecord, GetOneParams, GetOneResult, DeleteParams } from "react-admin";
+import type { DataProvider, RaRecord, GetOneParams, GetOneResult, DeleteParams, DeleteManyParams } from "react-admin";
 import { Configuration, FilePatternProtectedApi } from "./api/gen/pro";
 import { keycloakClient } from "./AuthProvider";
 
@@ -17,6 +17,7 @@ const config = new Configuration({
 });
 
 const api = new FilePatternProtectedApi(config);
+let deleting = false;
 
 export const dataProvider: DataProvider = {
 	getList: async (resource, params) => {
@@ -49,7 +50,7 @@ export const dataProvider: DataProvider = {
 	create: async () => ({ data: {} as any }),
 	update: async () => ({ data: {} as any }),
 	updateMany: async () => ({ data: [] }),
-	delete: async <RecordType extends RaRecord = any>(resource, { id, previousData }: DeleteParams<RecordType>) => {
+	delete: async <RecordType extends RaRecord = any>(resource: string, { id, previousData }: DeleteParams<RecordType>) => {
 		const result = await api.v1ProtectedFilePatternsGlobalIdDelete({ globalId: String(id) });
 
 		return {
@@ -59,5 +60,29 @@ export const dataProvider: DataProvider = {
 			} as RecordType,
 		};
 	},
-	deleteMany: async () => ({ data: [] }),
+	deleteMany: async <RecordType extends RaRecord = any>(resource: string, { ids }: DeleteManyParams<RecordType>) => {
+		try {
+			console.trace("deleteMany called", ids);
+			console.log(`Checking if delete is allowed: ${ids} for resource ${resource}`);
+			
+			if (deleting) {
+				console.log(`Delete is NOT allowed: ${ids} for resource ${resource}`);
+				return { data: ids };
+			}
+			console.log(`Delete started: ${ids} for resource ${resource}`);
+
+			deleting = true;
+			var result = await api.v1ProtectedFilePatternsDelete({
+				ids: ids.map(String),
+			});
+
+			console.log(`Delete ${ids} finished: server response: ${result} for resource ${resource}`);
+			deleting = false;
+			return { data: ids };
+		}
+		catch (e) {
+			console.log("delete failed", e);
+			throw e;
+		}
+	},
 };
