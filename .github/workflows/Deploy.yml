@@ -2,8 +2,7 @@ name: Build and Publish React Admin Docker Image
 
 on:
   push:
-    branches:
-
+    branches: []
   workflow_dispatch:
 
 jobs:
@@ -19,6 +18,11 @@ jobs:
         with:
           node-version: 22
           cache: npm
+
+      - name: Generate client SDKs
+        run: |
+          - npm run apiSdkProFileGen
+          - npm run apiSdkPubFileGen
 
       - name: Install dependencies
         run: npm ci

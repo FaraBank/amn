@@ -2,8 +2,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "protected": "rimraf src/api/gen/pro && npx @openapitools/openapi-generator-cli generate -i http://localhost:10000/swagger/Version1Protected/swagger.json -g typescript-fetch -o src/api/gen/pro",
-    "public": "rimraf src/api/gen/pub && npx @openapitools/openapi-generator-cli generate -i http://localhost:10000/swagger/Version1Public/swagger.json -g typescript-fetch -o src/api/gen/pub",
+    "apiSdkProHttpGen": "rimraf src/api/gen/pro && npx @openapitools/openapi-generator-cli generate -i http://localhost:10000/swagger/Version1Protected/swagger.json -g typescript-fetch -o src/api/gen/pro",
+    "apiSdkPubHttpGen": "rimraf src/api/gen/pub && npx @openapitools/openapi-generator-cli generate -i http://localhost:10000/swagger/Version1Public/swagger.json -g typescript-fetch -o src/api/gen/pub",
+    "apiSdkProFileGen": "rimraf src/api/gen/pro && npx @openapitools/openapi-generator-cli generate -i ./deps/Protected.json -g typescript-fetch -o src/api/gen/pro",
+    "apiSdkPubFileGen": "rimraf src/api/gen/pub && npx @openapitools/openapi-generator-cli generate -i ./deps/Public.json -g typescript-fetch -o src/api/gen/pub",
     "dev": "tsc --build --noEmit && vite",
     "build": "tsc --build --noEmit && vite build",
     "serve": "tsc --build --noEmit && vite preview",
