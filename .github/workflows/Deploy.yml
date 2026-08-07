@@ -19,13 +19,13 @@ jobs:
           node-version: 24
           cache: npm
 
+      - name: Install dependencies
+        run: npm ci
+
       - name: Generate client SDKs
         run: |
           npm run apiSdkProFileGen
           npm run apiSdkPubFileGen
-
-      - name: Install dependencies
-        run: npm ci
 
       - name: Build React app
         run: npm run build
