@@ -1,6 +1,7 @@
-import type { DataProvider, RaRecord, GetOneParams, GetOneResult, DeleteParams, DeleteManyParams } from "react-admin";
+import type { DataProvider, RaRecord, GetOneParams, GetOneResult, DeleteParams, DeleteManyParams, CreateParams, UpdateParams } from "react-admin";
 import { Configuration, FilePatternProtectedApi, FilePatternProtectedParam, UploadedFileDownloadMode } from "./api/gen/pro";
 import { keycloakClient } from "./AuthProvider";
+import { Update } from "vite/types/hmrPayload.js";
 
 const config = new Configuration({
 	basePath: import.meta.env.VITE_API_BASE,
@@ -47,7 +48,7 @@ export const dataProvider: DataProvider = {
 
 	getMany: async () => ({ data: [] }),
 	getManyReference: async () => ({ data: [], total: 0 }),
-	create: async <RecordType extends RaRecord = any>(resource, params) => {
+	create: async <RecordType extends RaRecord = any>(resource: string, params: CreateParams) => {
 		var persistParams: FilePatternProtectedParam = {
 			globalID: null,
 			downloadMode: params.data.downloadMode as UploadedFileDownloadMode,
@@ -65,7 +66,7 @@ export const dataProvider: DataProvider = {
 			} as RecordType,
 		};
 	},
-	update: async <RecordType extends RaRecord = any>(resource, params) => {
+	update: async <RecordType extends RaRecord = any>(resource: string, params: UpdateParams) => {
 		var persistParams: FilePatternProtectedParam = {
 			globalID: String(params.id),
 			downloadMode: params.data.downloadMode as UploadedFileDownloadMode,

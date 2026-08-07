@@ -3,9 +3,6 @@ name: Build and Publish React Admin Docker Image
 on:
   push:
     branches:
-      - main
-    tags:
-      - "v*"
 
   workflow_dispatch:
 
