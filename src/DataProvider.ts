@@ -1,5 +1,5 @@
 import type { DataProvider, RaRecord, GetOneParams, GetOneResult, DeleteParams, DeleteManyParams, CreateParams, UpdateParams } from "react-admin";
-import { Configuration, FilePatternProtectedApi, FilePatternProtectedParam, UploadedFileDownloadMode } from "./api/gen/pro";
+import { CompareWithTextOperators, Configuration, FilePatternProtectedApi, FilePatternProtectedParam, UploadedFileDownloadMode, V1ProtectedFilePatternsGetRequest } from "./api/gen/pro";
 import { keycloakClient } from "./AuthProvider";
 import { Update } from "vite/types/hmrPayload.js";
 
@@ -22,7 +22,22 @@ let deleting = false;
 
 export const dataProvider: DataProvider = {
 	getList: async (resource, params) => {
-		const result = await api.v1ProtectedFilePatternsGet();
+		console.log(params);
+		var theParams : V1ProtectedFilePatternsGetRequest = {};
+		if(params.pagination){
+			theParams = {index: params.pagination?.page, size: params.pagination?.perPage, ...theParams};
+		}
+		if(params.sort){
+			theParams = {sortOrders: [`${params.sort.field}:${params.sort.order}`], ...theParams};
+		}
+		if(params.filter?.Key){
+			theParams = {keyText: params.filter.Key, keyOnValuable: CompareWithTextOperators.Contains,   ...theParams};
+		}
+		if(params.filter?.GlobalID){
+			theParams = {globalIDExactValue: params.filter.GlobalID,   ...theParams};
+		}
+		console.log(theParams);
+		const result = await api.v1ProtectedFilePatternsGet(theParams);
 		return {
 			data: (result.items?.map((item) => ({ ...item, id: item.globalID })) as unknown as any[]) ?? [],
 			total: result.count ?? 0,
