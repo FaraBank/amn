@@ -35,6 +35,7 @@ services:
 
   sw-fl:
     image: chrislusf/seaweedfs:latest
+    pull_policy: always
     container_name: fb__admin__sw_filer
     hostname: fb-sw-filer
     command: filer -master=sw-mt:9333
