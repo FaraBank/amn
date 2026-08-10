@@ -1,6 +1,7 @@
 import type { DataProvider, RaRecord, GetOneParams, GetOneResult, DeleteParams, DeleteManyParams, CreateParams, UpdateParams } from "react-admin";
 import { FilePatternProvider } from './modules/FilePatterns/FilePatternProvider'
 import { FileProvider } from './modules/Files/FileProvider'
+import { FileVersionProvider } from './modules/FileVersions/FileVersionProvider'
 
 export const dataProvider: DataProvider = {
 	getList: async (resource, params) => {
@@ -9,6 +10,8 @@ export const dataProvider: DataProvider = {
 				return FilePatternProvider.getList(params);
 			case 'Files':
 				return FileProvider.getList(params);
+			case 'FileVersions':
+				return FileVersionProvider.getList(params);
 			default:
 				throw new Error(`Unknown resource: ${resource}`)
 		}
@@ -20,6 +23,8 @@ export const dataProvider: DataProvider = {
 				return FilePatternProvider.getOne(params);
 			case 'Files':
 				return FileProvider.getOne(params);
+			case 'FileVersions':
+				return FileVersionProvider.getOne(params);
 			default:
 				throw new Error(`Unknown resource: ${resource}`)
 		}
@@ -33,6 +38,7 @@ export const dataProvider: DataProvider = {
 				return FilePatternProvider.create(params);
 			case 'Files':
 				return FileProvider.create(params);
+			case 'FileVersions':
 			default:
 				throw new Error(`Unknown resource: ${resource}`)
 		}
@@ -42,7 +48,7 @@ export const dataProvider: DataProvider = {
 			case 'FilePatterns':
 				return FilePatternProvider.update(params);
 			case 'Files':
-				//return FileProvider.update(params);
+			case 'FileVersions':
 			default:
 				throw new Error(`Unknown resource: ${resource}`)
 		}
@@ -54,6 +60,8 @@ export const dataProvider: DataProvider = {
 				return FilePatternProvider.delete(params);
 			case 'Files':
 				return FileProvider.delete(params);
+			case 'FileVersions':
+				return FileVersionProvider.delete(params);
 			default:
 				throw new Error(`Unknown resource: ${resource}`)
 		}
@@ -64,6 +72,8 @@ export const dataProvider: DataProvider = {
 				return FilePatternProvider.deleteMany(params);
 			case 'Files':
 				return FileProvider.deleteMany(params);
+			case 'FileVersions':
+				return FileVersionProvider.deleteMany(params);
 			default:
 				throw new Error(`Unknown resource: ${resource}`)
 		}

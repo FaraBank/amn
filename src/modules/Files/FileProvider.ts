@@ -1,5 +1,5 @@
 import type { DataProvider, RaRecord, GetOneParams, GetOneResult, DeleteParams, DeleteManyParams, CreateParams, UpdateParams, GetListParams, QueryFunctionContext } from "react-admin";
-import { V1ProtectedFilesGetRequest, CompareWithTextOperators, FileProtectedApi } from "../../api/gen/pro";
+import { V1ProtectedFilesPostRequest, V1ProtectedFilesGetRequest, CompareWithTextOperators, FileProtectedApi } from "../../api/gen/pro";
 import { remoteConnectionConfig } from '../../RemoteConnectionConfig'
 import { Update } from "vite/types/hmrPayload.js";
 
@@ -43,7 +43,21 @@ export const FileProvider = {
 	getMany: async () => ({ data: [] }),
 	getManyReference: async () => ({ data: [], total: 0 }),
 	create: async <RecordType extends RaRecord = any>(params: CreateParams) => {
-		
+		console.log(params.data.File);
+		console.log(params.data.File?.rawFile);
+		var persistParams: V1ProtectedFilesPostRequest = {
+			globalID: undefined,
+			entityGlobalID: params.data.EntityGlobalID,
+			patternKey: params.data.PatternKey,
+			file: params.data.File.rawFile,
+		};
+		var persisted = await api.v1ProtectedFilesPost(persistParams)
+		return {
+			data: {
+				id: persisted.globalID,
+				...persisted
+			} as RecordType,
+		};
 	},
 	updateMany: async () => ({ data: [] }),
 	delete: async <RecordType extends RaRecord = any>({ id, previousData }: DeleteParams<RecordType>) => {
