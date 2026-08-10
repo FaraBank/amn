@@ -12,6 +12,6 @@ export const App = () => (
 	<Admin authProvider={authProvider} dataProvider={dataProvider} layout={Layout} dashboard={Dashboard}>
 		<Resource name="FilePatterns" icon={FilePatternIcon} list={FilePatternList} show={FilePatternDetails} edit={FilePatternEdit} create={FilePatternCreate} />
 		<Resource name="Files" list={FileList} create={FileUpload} />
-		<Resource name="FileVersions" list={ListGuesser} />
+		<Resource name="FileVersions" list={FileVersionList} />
 	</Admin>
 );
