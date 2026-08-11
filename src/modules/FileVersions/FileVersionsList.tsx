@@ -3,9 +3,9 @@ import { Link } from 'react-router-dom';
 import { BulkDeleteButtonX } from '../../shared/BulkDeleteButtonX'
 import { FileVersionProvider } from './FileVersionProvider'
 import { remoteConnectionConfig } from './../../RemoteConnectionConfig'
-import { FileVersionProtectedControllerXApi } from "../../api/gen/pro";
+import { FileVersionProtectedApi } from "../../api/gen/pro";
 
-const api = new FileVersionProtectedControllerXApi(remoteConnectionConfig);
+const api = new FileVersionProtectedApi(remoteConnectionConfig);
 
 const FileVersionFilters = [
 	<TextInput source="GlobalID" label="Global ID" />,
@@ -21,7 +21,7 @@ const DownloadField = () => (
                     e.preventDefault();
 
                     const response =
-                        await api.v1ProtectedFileVersionsXKeyUrlGet({
+                        await api.v1ProtectedFileVersionsKeyUrlGet({
                             key: record.id,
                         });
 
