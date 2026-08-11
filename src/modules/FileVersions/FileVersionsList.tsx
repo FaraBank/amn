@@ -12,22 +12,27 @@ const FileVersionFilters = [
 	<TextInput source="fileExactValue" label="File Global ID" />,
 ];
 
-const DownloadField = <FunctionField
-	label="Version"
-	render={(record) => (
-		<a
-			href="#"
-			onClick={async (e) => {
-				e.preventDefault();
-				const response = await api.v1ProtectedFileVersionsXKeyUrlGet({ key: record.id });
+const DownloadField = () => (
+    <FunctionField
+        render={(record) => (
+            <a
+                href="#"
+                onClick={async (e) => {
+                    e.preventDefault();
 
-				window.open(response, "_blank");
-			}}
-		>
-			Download
-		</a>
-	)}
-/>
+                    const response =
+                        await api.v1ProtectedFileVersionsXKeyUrlGet({
+                            key: record.id,
+                        });
+
+                    window.open(response, "_blank");
+                }}
+            >
+                Download
+            </a>
+        )}
+    />
+);
 
 export const FileVersionList = () => (
 	<List filters={FileVersionFilters}>
@@ -37,22 +42,7 @@ export const FileVersionList = () => (
 			<DataTable.Col source="mimeType" label="MimeType" />
 			<DataTable.NumberCol source="bytesCount" label="Bytes Count" />
 			<DataTable.Col source="fileGlobalID" label="File Global ID" />
-			<FunctionField
-				label="Version"
-				render={(record) => (
-					<a
-						href="#"
-						onClick={async (e) => {
-							e.preventDefault();
-							const response = await api.v1ProtectedFileVersionsXKeyUrlGet({ key: record.id });
-
-							window.open(response, "_blank");
-						}}
-					>
-						Download
-					</a>
-				)}
-			/>
+			<DataTable.Col label="Version" field={DownloadField} />
 		</DataTable>
 	</List>
 );
