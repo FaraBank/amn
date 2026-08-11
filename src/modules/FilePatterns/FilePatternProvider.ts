@@ -1,7 +1,6 @@
 import type { DataProvider, RaRecord, GetOneParams, GetOneResult, DeleteParams, DeleteManyParams, CreateParams, UpdateParams, GetListParams, QueryFunctionContext } from "react-admin";
 import { CompareWithTextOperators, Configuration, FilePatternProtectedApi, FilePatternProtectedParam, UploadedFileDownloadMode, V1ProtectedFilePatternsGetRequest } from "./../../api/gen/pro";
 import { remoteConnectionConfig } from './../../RemoteConnectionConfig'
-import { Update } from "vite/types/hmrPayload.js";
 
 const api = new FilePatternProtectedApi(remoteConnectionConfig);
 
@@ -56,7 +55,7 @@ export const FilePatternProvider = {
 			propertyName: params.data.propertyName,
 			extensions: params.data.extensions,
 			maxLength: params.data.maxLength,
-			authorizationExpression: params.data.authorizationExpression,
+			authorizationExpression: params.data.authorizationExpression ? params.data.authorizationExpression : "",
 		};
 		var persisted = await api.v1ProtectedFilePatternsPost({ filePatternProtectedParam: persistParams })
 		return {

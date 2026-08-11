@@ -15,6 +15,9 @@ export const FileProvider = {
 		if (params.sort) {
 			theParams = { sortOrders: [`${params.sort.field}:${params.sort.order}`], ...theParams };
 		}
+		if (params.filter.Pattern) {
+			theParams = { patternExactValue: params.filter.Pattern , ...theParams };
+		}
 		console.log(theParams);
 		const result = await api.v1ProtectedFilesGet(theParams);
 		return {

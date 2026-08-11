@@ -10,8 +10,8 @@ import { Dashboard } from './modules/Dashboard';
 
 export const App = () => (
 	<Admin authProvider={authProvider} dataProvider={dataProvider} layout={Layout} dashboard={Dashboard}>
-		<Resource name="FilePatterns" icon={FilePatternIcon} list={FilePatternList} show={FilePatternDetails} edit={FilePatternEdit} create={FilePatternCreate} />
-		<Resource name="Files" list={FileList} create={FileUpload} />
-		<Resource name="FileVersions" list={FileVersionList} />
+		<Resource name="FilePatterns" options={{label: "File Patterns"}} icon={FilePatternIcon} list={FilePatternList} show={FilePatternDetails} edit={FilePatternEdit} create={FilePatternCreate} />
+		<Resource name="Files" options={{label: "Files"}} list={FileList} create={FileUpload} />
+		<Resource name="FileVersions" options={{label: "File Versions"}} list={FileVersionList} />
 	</Admin>
 );

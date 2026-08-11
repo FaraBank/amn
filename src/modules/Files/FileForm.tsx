@@ -6,7 +6,7 @@ export const FileForm = () => (
 		<FileInput source="File" label="File">
 			<FileField source="src" title="title" />
 		</FileInput>
-		<TextInput source="EntityGlobalID" label="Entity Global ID" />
-		<TextInput source="PatternKey" label="Pattern Key" />
+		<TextInput source="EntityGlobalID" label="Entity Global ID" autoComplete="off" />
+		<TextInput source="PatternKey" label="Pattern Key" autoComplete="off"/>
 	</SimpleForm>
 );

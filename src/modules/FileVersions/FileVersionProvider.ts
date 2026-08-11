@@ -2,7 +2,7 @@ import type { DataProvider, RaRecord, GetOneParams, GetOneResult, DeleteParams, 
 import { FileVersionProtectedApi, CompareWithTextOperators, UploadedFileDownloadMode, V1ProtectedFileVersionsGetRequest } from "./../../api/gen/pro";
 import { remoteConnectionConfig } from './../../RemoteConnectionConfig'
 
-const api = new FileVersionProtectedApi(remoteConnectionConfig);
+export const FileVersionApi = new FileVersionProtectedApi(remoteConnectionConfig);
 
 export const FileVersionProvider = {
 	getList: async (params: GetListParams & QueryFunctionContext) => {
@@ -14,8 +14,10 @@ export const FileVersionProvider = {
 		if (params.sort) {
 			theParams = { sortOrders: [`${params.sort.field}:${params.sort.order}`], ...theParams };
 		}
-		console.log(theParams);
-		const result = await api.v1ProtectedFileVersionsGet(theParams);
+		if (params.filter.fileExactValue) {
+			theParams = { fileExactValue: params.filter.fileExactValue , ...theParams };
+		}
+		const result = await FileVersionApi.v1ProtectedFileVersionsGet(theParams);
 		return {
 			data: (result.items?.map((item) => ({ ...item, id: item.globalID })) as unknown as any[]) ?? [],
 			total: result.count ?? 0,
@@ -23,7 +25,7 @@ export const FileVersionProvider = {
 	},
 
 	getOne: async <RecordType extends RaRecord = any>(params: GetOneParams<RecordType>): Promise<GetOneResult<RecordType>> => {
-		const result = await api.v1ProtectedFileVersionsGlobalIdGet({
+		const result = await FileVersionApi.v1ProtectedFileVersionsGlobalIdGet({
 			globalId: String(params.id),
 		});
 
@@ -48,7 +50,7 @@ export const FileVersionProvider = {
 	},
 	updateMany: async () => ({ data: [] }),
 	delete: async <RecordType extends RaRecord = any>({ id, previousData }: DeleteParams<RecordType>) => {
-		const result = await api.v1ProtectedFileVersionsGlobalIdDelete({ globalId: String(id) });
+		const result = await FileVersionApi.v1ProtectedFileVersionsGlobalIdDelete({ globalId: String(id) });
 
 		return {
 			data: {
@@ -58,7 +60,7 @@ export const FileVersionProvider = {
 		};
 	},
 	deleteMany: async <RecordType extends RaRecord = any>({ ids }: DeleteManyParams<RecordType>) => {
-		var result = await api.v1ProtectedFileVersionsDelete({
+		var result = await FileVersionApi.v1ProtectedFileVersionsDelete({
 			ids: ids.map(String),
 		});
 		return { data: ids };
