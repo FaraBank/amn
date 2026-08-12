@@ -31,18 +31,11 @@ export const FileList = () => (
 	<List filters={FileFilters}>
 			<DataTable bulkActionButtons={<BulkDeleteButtonX api={FileProvider} />}>
 			<DataTable.Col source="globalID" label="Global ID" />
-			<DataTable.Col source="theFileVersionGlobalID" label="Current Version" />
+			<DataTable.Col source="versionGlobalID" label="Current Version" />
 			<DataTable.Col source="patternKey" label="Pattern Key" />
 			<DataTable.Col source="entityGlobalID" label="Entity" />
 			<DataTable.Col source="ownerGlobalID" label="Owner" />
 			<DataTable.Col source="uploaderID" label="Uploader" />
-			<DataTable.Col source="versions">
-				<ArrayField source="versions">
-					<SingleFieldList>
-						<ChipField source="id" />
-					</SingleFieldList>
-				</ArrayField>
-			</DataTable.Col>
 			<DataTable.Col>
 				<DeleteButton mutationMode="pessimistic" />
 			</DataTable.Col>

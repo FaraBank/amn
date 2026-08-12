@@ -21,8 +21,8 @@ const DownloadField = () => (
                     e.preventDefault();
 
                     const response =
-                        await api.v1ProtectedFileVersionsKeyUrlGet({
-                            key: record.id,
+                        await api.v1ProtectedFileVersionsGlobalIdUrlGet({
+                            globalId: record.id,
                         });
 
                     window.open(response, "_blank");
