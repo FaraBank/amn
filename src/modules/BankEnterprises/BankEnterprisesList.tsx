@@ -13,40 +13,45 @@ const BankEnterpriseFilters = [
 ];
 const DownloadField = () => (
 	<FunctionField
-		render={(record) => record.logo
-			? (<a href="#" onClick={async (e) => { e.stopPropagation(); e.preventDefault(); const response = await FileVersionApi.v1ProtectedFileVersionsGlobalIdUrlGet({ globalId: record.logo, }); window.open(response, "_blank"); }}>{record.logo}</a>)
-			: (<span>No logo</span>)
-		}
+		render={(record) => {
+			if (record.logoUrl) {
+				return <a target="_blank" href={record.logoUrl} onClick={(e) => e.stopPropagation()}>{record.logoID}</a>
+			}
+			if (record.logoID) {
+				return <a href="#" onClick={async (e) => { e.stopPropagation(); e.preventDefault(); const response = await FileVersionApi.v1ProtectedFileVersionsGlobalIdUrlGet({ globalId: record.logoID, }); window.open(response, "_blank"); }}>{record.logoID}</a>;
+			}
+			return <span>No logo</span>;
+		}}
 	/>
 );
 
 export const UploadLogoButton = () => {
-    const record = useRecordContext();
-    const redirect = useRedirect();
+	const record = useRecordContext();
+	const redirect = useRedirect();
 
-    if (!record) {
-        return null;
-    }
+	if (!record) {
+		return null;
+	}
 
-    const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
-        e.stopPropagation();
-        e.preventDefault();
+	const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
+		e.stopPropagation();
+		e.preventDefault();
 
-        redirect(
-            `/Files/create?${new URLSearchParams({
-                EntityGlobalID: String(record.globalID),
-                PatternKey: "BankEnterpriseEntity.Logo",
-            }).toString()}`
-        );
-    };
+		redirect(
+			`/Files/create?${new URLSearchParams({
+				EntityGlobalID: String(record.globalID),
+				PatternKey: "BankEnterpriseEntity.Logo",
+			}).toString()}`
+		);
+	};
 
-    return (
-        <Tooltip title="Upload logo">
-            <IconButton onClick={handleClick}>
-                <UploadIcon />
-            </IconButton>
-        </Tooltip>
-    );
+	return (
+		<Tooltip title="Upload logo">
+			<IconButton onClick={handleClick}>
+				<UploadIcon />
+			</IconButton>
+		</Tooltip>
+	);
 };
 
 export const BankEnterpriseList = () => (
