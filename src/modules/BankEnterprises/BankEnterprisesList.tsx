@@ -19,7 +19,7 @@ const DownloadField = () => (
 				return <a target="_blank" href={remoteConnectionConfig.basePath + record.logoUrl + "?X-FB-CLIENT=" + encodeURIComponent(CLIENT)} onClick={(e) => e.stopPropagation()}>{record.logoID}</a>
 			}
 			if (record.logoID) {
-				return <a href="#" onClick={async (e) => { e.stopPropagation(); e.preventDefault(); const response = await FileVersionApi.v1ProtectedFileVersionsGlobalIdUrlGet({ globalId: record.logoID, }); window.open(response, "_blank"); }}>{record.logoID}</a>;
+				return <a href="#" onClick={async (e) => { e.stopPropagation(); e.preventDefault(); const response = await FileVersionApi.v1ProtectedFileVersionsGlobalIdSignedUrlGet({ globalId: record.logoID, }); window.open(response, "_blank"); }}>{record.logoID}</a>;
 			}
 			return <span>No logo</span>;
 		}}
