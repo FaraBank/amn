@@ -8,10 +8,10 @@ export const FilePatternForm = () => (
 			label="Download Mode"
 			choices={Object.values(UploadedFileDownloadMode).map(value => ({ id: value, name: value, }))}
 		/>
-		<TextInput source="entityType" label="EntityType Name" />
-		<TextInput source="propertyName" label="Property Name" />
-		<TextInput source="extensions" label="Extentions (without dot, separated with pipe |)" />
-		<TextInput source="maxLength" label="File max length (in bytes)" />
-		<TextInput source="authorizationExpression" label="Authorization Expression" />
+		<TextInput source="entityType" label="EntityType Name" autoComplete="off"/>
+		<TextInput source="propertyName" label="Property Name" autoComplete="off"/>
+		<TextInput source="extensions" label="Extentions (without dot, separated with pipe |)" autoComplete="off"/>
+		<TextInput source="maxLength" label="File max length (in bytes)" autoComplete="off"/>
+		<TextInput source="authorizationExpression" label="Authorization Expression" autoComplete="off"/>
 	</SimpleForm>
 );

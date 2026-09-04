@@ -2,17 +2,26 @@
   "openapi": "3.0.4",
   "info": {
     "title": "FaraBank Version 1 for Public",
-    "description": "Built at [**Friday, August 7, 2026 9:58:22 AM (UTC)**]. Build hash: [***Unavailable***], Commit hash: [***4c2a4cb***].",
+    "description": "Built at [**Monday, August 17, 2026 8:25:24 AM (UTC)**]. Build hash: [***Unavailable***], Commit hash: [***6e4a8fa***].",
     "version": "v1/Public"
   },
   "paths": {
-    "/v1/Public/BankAccounts": {
+    "/v1/Public/BankAccounts/{id}": {
       "get": {
         "tags": [
           "BankAccountsPublic"
         ],
-        "summary": " (Auth policies: BankAccount.Public.Read)",
+        "summary": " (Auth policies: AuthorizationPermissionAttribute;PublicBankAccountRead)",
         "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
           {
             "name": "X-FB-CLIENT",
             "in": "header",
@@ -28,26 +37,17 @@
             "content": {
               "text/plain": {
                 "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/BankAccountOwnerPortable"
-                  }
+                  "$ref": "#/components/schemas/BankAccountOwnerPortable"
                 }
               },
               "application/json": {
                 "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/BankAccountOwnerPortable"
-                  }
+                  "$ref": "#/components/schemas/BankAccountOwnerPortable"
                 }
               },
               "text/json": {
                 "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/BankAccountOwnerPortable"
-                  }
+                  "$ref": "#/components/schemas/BankAccountOwnerPortable"
                 }
               }
             }
@@ -62,16 +62,18 @@
         "security": [
           {
             "oauth2": [
-              "BankAccount.Public.Read"
+              "AuthorizationPermissionAttribute;PublicBankAccountRead"
             ]
           }
         ]
-      },
+      }
+    },
+    "/v1/Public/BankAccounts": {
       "post": {
         "tags": [
           "BankAccountsPublic"
         ],
-        "summary": " (Auth policies: BankAccount.Public.Write)",
+        "summary": " (Auth policies: AuthorizationPermissionAttribute;PublicBankAccountWrite)",
         "parameters": [
           {
             "name": "X-FB-CLIENT",
@@ -132,28 +134,19 @@
         "security": [
           {
             "oauth2": [
-              "BankAccount.Public.Write"
+              "AuthorizationPermissionAttribute;PublicBankAccountWrite"
             ]
           }
         ]
       }
     },
-    "/v1/Public/BankAccounts/{id}": {
+    "/v1/Public/BankEnterprises": {
       "get": {
         "tags": [
-          "BankAccountsPublic"
+          "BankEnterprisePublic"
         ],
-        "summary": " (Auth policies: AuthorizationPermissionAttribute;BankAccount.Public.Read)",
+        "summary": " (Auth policies: AuthorizationPermissionAttribute;PublicBankEnterpriseRead)",
         "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int64"
-            }
-          },
           {
             "name": "X-FB-CLIENT",
             "in": "header",
@@ -169,17 +162,26 @@
             "content": {
               "text/plain": {
                 "schema": {
-                  "$ref": "#/components/schemas/BankAccountOwnerPortable"
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/BankEnterprisePublicPortable"
+                  }
                 }
               },
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/BankAccountOwnerPortable"
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/BankEnterprisePublicPortable"
+                  }
                 }
               },
               "text/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/BankAccountOwnerPortable"
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/BankEnterprisePublicPortable"
+                  }
                 }
               }
             }
@@ -194,7 +196,7 @@
         "security": [
           {
             "oauth2": [
-              "AuthorizationPermissionAttribute;BankAccount.Public.Read"
+              "AuthorizationPermissionAttribute;PublicBankEnterpriseRead"
             ]
           }
         ]
@@ -244,7 +246,7 @@
         "tags": [
           "FilePublic"
         ],
-        "summary": " (Auth policies: AuthorizationPermissionAttribute;Public.File.Write)",
+        "summary": " (Auth policies: AuthorizationPermissionAttribute;PublicFileUpload)",
         "parameters": [
           {
             "name": "X-FB-CLIENT",
@@ -333,10 +335,41 @@
         "security": [
           {
             "oauth2": [
-              "AuthorizationPermissionAttribute;Public.File.Write"
+              "AuthorizationPermissionAttribute;PublicFileUpload"
             ]
           }
         ]
+      }
+    },
+    "/v1/Public/Files/{globalId}": {
+      "get": {
+        "tags": [
+          "FilePublic"
+        ],
+        "parameters": [
+          {
+            "name": "globalId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-FB-CLIENT",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "default": "SWAGGER#1"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
       }
     }
   },
@@ -430,6 +463,28 @@
             "nullable": true
           },
           "comment": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "BankEnterprisePublicPortable": {
+        "type": "object",
+        "properties": {
+          "globalID": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "bic": {
+            "type": "string",
+            "nullable": true
+          },
+          "logo": {
             "type": "string",
             "nullable": true
           }
@@ -553,6 +608,9 @@
   "tags": [
     {
       "name": "BankAccountsPublic"
+    },
+    {
+      "name": "BankEnterprisePublic"
     },
     {
       "name": "CurrentPublic"
