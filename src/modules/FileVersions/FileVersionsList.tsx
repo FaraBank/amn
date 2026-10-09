@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { BulkDeleteButtonX } from '../../shared/BulkDeleteButtonX'
 import { FileVersionProvider } from './FileVersionProvider'
 import { FileVersionProtectedApi } from "../../api/gen/pro";
-import { CLIENT, remoteConnectionConfig } from './../../RemoteConnectionConfig'
+import { remoteConnectionConfig } from './../../RemoteConnectionConfig'
 
 const api = new FileVersionProtectedApi(remoteConnectionConfig);
 

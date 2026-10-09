@@ -1,0 +1,1 @@
+docker build -t ghcr.local/farabank/admin:dev .
