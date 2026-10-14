@@ -76,4 +76,4 @@ jobs:
           token: ${{ secrets.SERVICES_REPO_PAT }}
           repository: FaraBank/Services
           event-type: admin-image-published
-          client-payload: '{"branch":"${{ github.ref_name }}"}'
+          client-payload: '{"TAG":"${{ env.DOCKER_TAG }}"}'
