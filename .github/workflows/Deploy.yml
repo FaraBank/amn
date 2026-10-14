@@ -58,4 +58,12 @@ jobs:
           build-args: |
             BUILD_MODE=CI
           tags: |
-            ghcr.io/${{ env.OWNER_LOWERCASE }}/${{ github.event.repository.name }}:${{ github.ref_name }}
+            ghcr.io/${{ env.OWNER_LOWERCASE }}/${{ github.event.repository.name }}-dev:${{ github.ref_name }}
+
+      - name: Trigger Services rebuild
+        uses: peter-evans/repository-dispatch@v4
+        with:
+          token: ${{ secrets.SERVICES_REPO_PAT }}
+          repository: FaraBank/Services
+          event-type: admin-image-published
+          client-payload: '{"branch":"${{ github.ref_name }}"}'
