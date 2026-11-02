@@ -1,11 +1,8 @@
 import Keycloak, { KeycloakConfig, KeycloakTokenParsed, KeycloakInitOptions } from "keycloak-js";
 import { keycloakAuthProvider, httpClient, LoginPage } from "ra-keycloak";
+import { kcConfig } from "./config";
 
-const config: KeycloakConfig = {
-	url: import.meta.env.VITE_KEYCLOAK_URL,
-	realm: import.meta.env.VITE_KEYCLOAK_REALM,
-	clientId: import.meta.env.VITE_KEYCLOAK_CLIENT_ID,
-};
+const config: KeycloakConfig = kcConfig;
 
 // here you can set options for the keycloak client
 const initOptions: KeycloakInitOptions = {

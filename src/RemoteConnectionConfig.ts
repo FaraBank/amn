@@ -1,10 +1,9 @@
 import { Configuration } from "./api/gen/pro";
 import { keycloakClient } from "./AuthProvider";
-
-export const CLIENT = "SWAGGER#1";
+import { apiClientID, apiConfig } from "./config";
 
 export const remoteConnectionConfig = new Configuration({
-	basePath: import.meta.env.VITE_API_BASE,
+	basePath: apiConfig.basePath,
 	accessToken: async () => {
 		if (keycloakClient.isTokenExpired(30)) {
 			await keycloakClient.updateToken(30);
@@ -13,6 +12,6 @@ export const remoteConnectionConfig = new Configuration({
 		return `Bearer ${keycloakClient.token}`;
 	},
 	headers: {
-		"X-FB-CLIENT": CLIENT,
+		"X-FB-CLIENT": apiClientID,
 	},
 });
