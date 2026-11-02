@@ -64,22 +64,6 @@ jobs:
           fi
           echo "DOCKER_TAG=$TAG" >> "$GITHUB_ENV"
 
-      - name: Build and push images
-        uses: docker/build-push-action@v7
-        with:
-          context: .
-          file: ./Dockerfile
-          platforms: linux/amd64,linux/arm64
-          push: true
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
-          provenance: false
-          sbom: false
-          build-args: |
-            BUILD_MODE=CI
-          tags: |
-            ghcr.io/${{ env.OWNER_LOWERCASE }}/${{ github.event.repository.name }}-dev:${{ env.TAG }}
-
       - name: Trigger Services rebuild
         uses: peter-evans/repository-dispatch@v4
         with:
