@@ -1,5 +1,6 @@
 # ---------- Build stage ----------
-FROM node:24-alpine AS build
+ARG ND_VER
+FROM node:${ND_VER} AS build
 
 WORKDIR /app
 COPY package*.json ./
