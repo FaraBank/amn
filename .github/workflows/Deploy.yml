@@ -1,4 +1,4 @@
-name: Build and Publish React Admin Docker Image
+name: Build & Deply
 
 on:
   push:
@@ -16,34 +16,34 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v5
 
-      - name: Checkout Workspace scripts
-        id: workspace
-        continue-on-error: true
-        uses: actions/checkout@v7
-        with:
-          repository: FaraBank/Workspace
-          ref: ${{ github.ref_name }}
-          token: ${{ secrets.FAB_REPOS_RO_FG_PAT }}
-          path: .farabank-workspace
-          persist-credentials: false
-          sparse-checkout: |
-            +env
-            .github/scripts
-          sparse-checkout-cone-mode: false
+      # - name: Checkout Workspace scripts
+      #   id: workspace
+      #   continue-on-error: true
+      #   uses: actions/checkout@v7
+      #   with:
+      #     repository: FaraBank/Workspace
+      #     ref: ${{ github.ref_name }}
+      #     token: ${{ secrets.FAB_REPOS_RO_FG_PAT }}
+      #     path: .farabank-workspace
+      #     persist-credentials: false
+      #     sparse-checkout: |
+      #       +env
+      #       .github/scripts
+      #     sparse-checkout-cone-mode: false
 
-      - name: Checkout Workspace scripts (main)
-        if: steps.workspace.outcome == 'failure'
-        uses: actions/checkout@v7
-        with:
-          repository: FaraBank/Workspace
-          ref: main
-          token: ${{ secrets.FAB_REPOS_RO_FG_PAT }}
-          path: .farabank-workspace
-          persist-credentials: false
-          sparse-checkout: |
-            +env
-            .github/scripts
-          sparse-checkout-cone-mode: false
+      # - name: Checkout Workspace scripts (main)
+      #   if: steps.workspace.outcome == 'failure'
+      #   uses: actions/checkout@v7
+      #   with:
+      #     repository: FaraBank/Workspace
+      #     ref: main
+      #     token: ${{ secrets.FAB_REPOS_RO_FG_PAT }}
+      #     path: .farabank-workspace
+      #     persist-credentials: false
+      #     sparse-checkout: |
+      #       +env
+      #       .github/scripts
+      #     sparse-checkout-cone-mode: false
 
       - name: Load versions
         run: grep '_VER=' .farabank-workspace/+env >> $GITHUB_ENV
@@ -54,22 +54,22 @@ jobs:
           trap cleanup EXIT
           bash .farabank-workspace/.github/scripts/tag.sh
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v5
-        with:
-          node-version: 24
-          cache: npm
+      # - name: Setup Node.js
+      #   uses: actions/setup-node@v5
+      #   with:
+      #     node-version: 24
+      #     cache: npm
 
-      - name: Install dependencies
-        run: npm ci
+      # - name: Install dependencies
+      #   run: npm ci
 
-      - name: Generate client SDKs
-        run: |
-          npm run apiSdkProFileGen
-          npm run apiSdkPubFileGen
+      # - name: Generate client SDKs
+      #   run: |
+      #     npm run apiSdkProFileGen
+      #     npm run apiSdkPubFileGen
 
-      - name: Build React app
-        run: npm run build
+      # - name: Build React app
+      #   run: npm run build
 
       - name: Login to GHCR
         uses: docker/login-action@v4
@@ -85,29 +85,29 @@ jobs:
         run: |
           echo "OWNER_LOWERCASE=$(echo '${{ github.repository_owner }}' | tr '[:upper:]' '[:lower:]')" >> $GITHUB_ENV
 
-      - name: Build and push images
-        uses: docker/build-push-action@v7
-        with:
-          context: .
-          file: ./Dockerfile
-          platforms: linux/amd64,linux/arm64
-          push: true
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
-          provenance: false
-          sbom: false
-          build-args: |
-            BUILD_MODE=CI
-            OG_VER=${{ env.OG_VER }}
-            ND_VER=${{ env.ND_VER }}
-            NX_VER=${{ env.NX_VER }}
-          tags: |
-            ghcr.io/${{ env.OWNER_LOWERCASE }}/${{ github.event.repository.name }}-dev:${{ env.FAB_TAG }}
+      # - name: Build and push images
+      #   uses: docker/build-push-action@v7
+      #   with:
+      #     context: .
+      #     file: ./Dockerfile
+      #     platforms: linux/amd64,linux/arm64
+      #     push: true
+      #     cache-from: type=gha
+      #     cache-to: type=gha,mode=max
+      #     provenance: false
+      #     sbom: false
+      #     build-args: |
+      #       BUILD_MODE=CI
+      #       OG_VER=${{ env.OG_VER }}
+      #       ND_VER=${{ env.ND_VER }}
+      #       NX_VER=${{ env.NX_VER }}
+      #     tags: |
+      #       ghcr.io/${{ env.OWNER_LOWERCASE }}/${{ github.event.repository.name }}-dev:${{ env.FAB_TAG }}
 
       - name: Trigger Services rebuild
         uses: peter-evans/repository-dispatch@v4
         with:
-          token: ${{ secrets.SERVICES_REPO_PAT }}
+          token: ${{ secrets.FAB_REPOS_RO_FG_PAT }}
           repository: FaraBank/Services
           event-type: admin-image-published
           client-payload: '{"TAG":"${{ env.FAB_TAG }}"}'
