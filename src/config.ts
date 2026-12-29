@@ -1,4 +1,4 @@
-export const kcClientID = "Admin";
+export const kcClientID = "AMN";
 export const apiClientID = "SWAGGER#1";
 
 const requiredEnvNames = ["KC_URL", "KC_REALM", "FAB_API_URL"] as const;
