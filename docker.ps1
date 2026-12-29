@@ -20,5 +20,5 @@ try {
 	docker build --load @buildArgs -t "ghcr.io/farabank/amn-local:$fabTag" -f ./Dockerfile ./
 }
 finally {
-	& (Join-Path $scripts "restore-env.ps1") -Saved $savedEnv
+	& (Join-Path $scripts "env.restore.ps1") -Saved $savedEnv
 }
