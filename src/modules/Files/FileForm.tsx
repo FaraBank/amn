@@ -1,5 +1,5 @@
 import { Edit, SimpleForm, TextInput, FileInput, FileField } from 'react-admin';
-import { Configuration, FilePatternProtectedApi, FilePatternProtectedParam, UploadedFileDownloadMode } from "../../api/gen/pro";
+import { Configuration, FilePatternVersion1ProtectedApi, FilePatternProtectedParam, UploadedFileDownloadMode } from "../../api/gen/pro";
 
 export const FileForm = () => (
 	<SimpleForm>

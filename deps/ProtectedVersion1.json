@@ -2,16 +2,17 @@
   "openapi": "3.0.4",
   "info": {
     "title": "FaraBank Version 1 for Protected",
-    "description": "Built at [**Monday, August 17, 2026 8:25:24 AM (UTC)**]. Build hash: [***Unavailable***], Commit hash: [***6e4a8fa***].",
+    "description": "Built at [**Monday, December 28, 2026 7:43:38 PM (UTC)**]. Build hash: [***Unavailable***], Commit hash: [***4791c8c***].",
     "version": "v1/Protected"
   },
   "paths": {
     "/v1/Protected/BankEnterprises": {
       "get": {
         "tags": [
-          "BankEnterpriseProtected"
+          "BankEnterpriseVersion1Protected"
         ],
         "summary": " (Auth policies: AuthorizationPermissionAttribute;ProtectedBankEnterpriseRead)",
+        "operationId": "ListBankEnterprises",
         "parameters": [
           {
             "name": "Name.Text",
@@ -344,7 +345,7 @@
             }
           },
           {
-            "name": "X-FB-CLIENT",
+            "name": "api-client",
             "in": "header",
             "schema": {
               "type": "string",
@@ -390,12 +391,13 @@
       },
       "post": {
         "tags": [
-          "BankEnterpriseProtected"
+          "BankEnterpriseVersion1Protected"
         ],
         "summary": " (Auth policies: AuthorizationPermissionAttribute;ProtectedBankEnterpriseWrite)",
+        "operationId": "PersistBankEnterprise",
         "parameters": [
           {
-            "name": "X-FB-CLIENT",
+            "name": "api-client",
             "in": "header",
             "schema": {
               "type": "string",
@@ -460,9 +462,10 @@
       },
       "delete": {
         "tags": [
-          "BankEnterpriseProtected"
+          "BankEnterpriseVersion1Protected"
         ],
         "summary": " (Auth policies: AuthorizationPermissionAttribute;ProtectedBankEnterpriseWrite)",
+        "operationId": "DeleteBankEnterprises",
         "parameters": [
           {
             "name": "ids",
@@ -475,7 +478,7 @@
             }
           },
           {
-            "name": "X-FB-CLIENT",
+            "name": "api-client",
             "in": "header",
             "schema": {
               "type": "string",
@@ -532,9 +535,10 @@
     "/v1/Protected/BankEnterprises/{id}": {
       "get": {
         "tags": [
-          "BankEnterpriseProtected"
+          "BankEnterpriseVersion1Protected"
         ],
         "summary": " (Auth policies: AuthorizationPermissionAttribute;ProtectedBankEnterpriseRead)",
+        "operationId": "GetBankEnterpriseById",
         "parameters": [
           {
             "name": "id",
@@ -546,7 +550,7 @@
             }
           },
           {
-            "name": "X-FB-CLIENT",
+            "name": "api-client",
             "in": "header",
             "schema": {
               "type": "string",
@@ -592,9 +596,10 @@
       },
       "delete": {
         "tags": [
-          "BankEnterpriseProtected"
+          "BankEnterpriseVersion1Protected"
         ],
         "summary": " (Auth policies: AuthorizationPermissionAttribute;ProtectedBankEnterpriseWrite)",
+        "operationId": "DeleteBankEnterpriseById",
         "parameters": [
           {
             "name": "id",
@@ -606,7 +611,7 @@
             }
           },
           {
-            "name": "X-FB-CLIENT",
+            "name": "api-client",
             "in": "header",
             "schema": {
               "type": "string",
@@ -654,9 +659,10 @@
     "/v1/Protected/BankEnterprises/{globalId}": {
       "get": {
         "tags": [
-          "BankEnterpriseProtected"
+          "BankEnterpriseVersion1Protected"
         ],
         "summary": " (Auth policies: AuthorizationPermissionAttribute;ProtectedBankEnterpriseRead)",
+        "operationId": "GetBankEnterpriseByGlobalId",
         "parameters": [
           {
             "name": "globalId",
@@ -668,7 +674,7 @@
             }
           },
           {
-            "name": "X-FB-CLIENT",
+            "name": "api-client",
             "in": "header",
             "schema": {
               "type": "string",
@@ -714,9 +720,10 @@
       },
       "delete": {
         "tags": [
-          "BankEnterpriseProtected"
+          "BankEnterpriseVersion1Protected"
         ],
         "summary": " (Auth policies: AuthorizationPermissionAttribute;ProtectedBankEnterpriseWrite)",
+        "operationId": "DeleteBankEnterpriseByGlobalId",
         "parameters": [
           {
             "name": "globalId",
@@ -728,7 +735,7 @@
             }
           },
           {
-            "name": "X-FB-CLIENT",
+            "name": "api-client",
             "in": "header",
             "schema": {
               "type": "string",
@@ -776,9 +783,10 @@
     "/v1/Protected/FilePatterns": {
       "get": {
         "tags": [
-          "FilePatternProtected"
+          "FilePatternVersion1Protected"
         ],
         "summary": " (Auth policies: AuthorizationPermissionAttribute;ProtectedFilePatternRead)",
+        "operationId": "ListFilePatterns",
         "parameters": [
           {
             "name": "Key.Text",
@@ -1303,7 +1311,7 @@
             }
           },
           {
-            "name": "X-FB-CLIENT",
+            "name": "api-client",
             "in": "header",
             "schema": {
               "type": "string",
@@ -1349,12 +1357,13 @@
       },
       "post": {
         "tags": [
-          "FilePatternProtected"
+          "FilePatternVersion1Protected"
         ],
         "summary": " (Auth policies: AuthorizationPermissionAttribute;ProtectedFilePatternWrite)",
+        "operationId": "PersistFilePattern",
         "parameters": [
           {
-            "name": "X-FB-CLIENT",
+            "name": "api-client",
             "in": "header",
             "schema": {
               "type": "string",
@@ -1461,9 +1470,10 @@
       },
       "delete": {
         "tags": [
-          "FilePatternProtected"
+          "FilePatternVersion1Protected"
         ],
         "summary": " (Auth policies: AuthorizationPermissionAttribute;ProtectedFilePatternWrite)",
+        "operationId": "DeleteFilePatterns",
         "parameters": [
           {
             "name": "ids",
@@ -1476,7 +1486,7 @@
             }
           },
           {
-            "name": "X-FB-CLIENT",
+            "name": "api-client",
             "in": "header",
             "schema": {
               "type": "string",
@@ -1533,9 +1543,10 @@
     "/v1/Protected/FilePatterns/{id}": {
       "get": {
         "tags": [
-          "FilePatternProtected"
+          "FilePatternVersion1Protected"
         ],
         "summary": " (Auth policies: AuthorizationPermissionAttribute;ProtectedFilePatternRead)",
+        "operationId": "GetFilePatternById",
         "parameters": [
           {
             "name": "id",
@@ -1547,7 +1558,7 @@
             }
           },
           {
-            "name": "X-FB-CLIENT",
+            "name": "api-client",
             "in": "header",
             "schema": {
               "type": "string",
@@ -1593,9 +1604,10 @@
       },
       "delete": {
         "tags": [
-          "FilePatternProtected"
+          "FilePatternVersion1Protected"
         ],
         "summary": " (Auth policies: AuthorizationPermissionAttribute;ProtectedFilePatternWrite)",
+        "operationId": "DeleteFilePatternById",
         "parameters": [
           {
             "name": "id",
@@ -1607,7 +1619,7 @@
             }
           },
           {
-            "name": "X-FB-CLIENT",
+            "name": "api-client",
             "in": "header",
             "schema": {
               "type": "string",
@@ -1655,9 +1667,10 @@
     "/v1/Protected/FilePatterns/{globalId}": {
       "get": {
         "tags": [
-          "FilePatternProtected"
+          "FilePatternVersion1Protected"
         ],
         "summary": " (Auth policies: AuthorizationPermissionAttribute;ProtectedFilePatternRead)",
+        "operationId": "GetFilePatternByGlobalId",
         "parameters": [
           {
             "name": "globalId",
@@ -1669,7 +1682,7 @@
             }
           },
           {
-            "name": "X-FB-CLIENT",
+            "name": "api-client",
             "in": "header",
             "schema": {
               "type": "string",
@@ -1715,9 +1728,10 @@
       },
       "delete": {
         "tags": [
-          "FilePatternProtected"
+          "FilePatternVersion1Protected"
         ],
         "summary": " (Auth policies: AuthorizationPermissionAttribute;ProtectedFilePatternWrite)",
+        "operationId": "DeleteFilePatternByGlobalId",
         "parameters": [
           {
             "name": "globalId",
@@ -1729,7 +1743,7 @@
             }
           },
           {
-            "name": "X-FB-CLIENT",
+            "name": "api-client",
             "in": "header",
             "schema": {
               "type": "string",
@@ -1777,12 +1791,13 @@
     "/v1/Protected/Files": {
       "post": {
         "tags": [
-          "FileProtected"
+          "FileVersion1Protected"
         ],
         "summary": " (Auth policies: AuthorizationPermissionAttribute;ProtectedFileUpload)",
+        "operationId": "UploadFile",
         "parameters": [
           {
-            "name": "X-FB-CLIENT",
+            "name": "api-client",
             "in": "header",
             "schema": {
               "type": "string",
@@ -1810,6 +1825,9 @@
                   },
                   "PatternKey": {
                     "type": "string"
+                  },
+                  "Path": {
+                    "type": "string"
                   }
                 }
               },
@@ -1824,6 +1842,9 @@
                   "style": "form"
                 },
                 "PatternKey": {
+                  "style": "form"
+                },
+                "Path": {
                   "style": "form"
                 }
               }
@@ -1868,9 +1889,10 @@
       },
       "get": {
         "tags": [
-          "FileProtected"
+          "FileVersion1Protected"
         ],
         "summary": " (Auth policies: AuthorizationPermissionAttribute;ProtectedFileRead)",
+        "operationId": "ListFiles",
         "parameters": [
           {
             "name": "VersionGlobalID.Exact.Value",
@@ -2653,7 +2675,7 @@
             }
           },
           {
-            "name": "X-FB-CLIENT",
+            "name": "api-client",
             "in": "header",
             "schema": {
               "type": "string",
@@ -2699,9 +2721,10 @@
       },
       "delete": {
         "tags": [
-          "FileProtected"
+          "FileVersion1Protected"
         ],
         "summary": " (Auth policies: AuthorizationPermissionAttribute;ProtectedFileWrite)",
+        "operationId": "DeleteFiles",
         "parameters": [
           {
             "name": "ids",
@@ -2714,7 +2737,7 @@
             }
           },
           {
-            "name": "X-FB-CLIENT",
+            "name": "api-client",
             "in": "header",
             "schema": {
               "type": "string",
@@ -2771,9 +2794,10 @@
     "/v1/Protected/Files/{id}": {
       "get": {
         "tags": [
-          "FileProtected"
+          "FileVersion1Protected"
         ],
         "summary": " (Auth policies: AuthorizationPermissionAttribute;ProtectedFileRead)",
+        "operationId": "GetFileById",
         "parameters": [
           {
             "name": "id",
@@ -2785,7 +2809,7 @@
             }
           },
           {
-            "name": "X-FB-CLIENT",
+            "name": "api-client",
             "in": "header",
             "schema": {
               "type": "string",
@@ -2831,9 +2855,10 @@
       },
       "delete": {
         "tags": [
-          "FileProtected"
+          "FileVersion1Protected"
         ],
         "summary": " (Auth policies: AuthorizationPermissionAttribute;ProtectedFileWrite)",
+        "operationId": "DeleteFileById",
         "parameters": [
           {
             "name": "id",
@@ -2845,7 +2870,7 @@
             }
           },
           {
-            "name": "X-FB-CLIENT",
+            "name": "api-client",
             "in": "header",
             "schema": {
               "type": "string",
@@ -2893,9 +2918,10 @@
     "/v1/Protected/Files/{globalId}/Contents": {
       "get": {
         "tags": [
-          "FileProtected"
+          "FileVersion1Protected"
         ],
         "summary": " (Auth policies: AuthorizationPermissionAttribute;ProtectedFileRead)",
+        "operationId": "GetFileContents",
         "parameters": [
           {
             "name": "globalId",
@@ -2907,7 +2933,7 @@
             }
           },
           {
-            "name": "X-FB-CLIENT",
+            "name": "api-client",
             "in": "header",
             "schema": {
               "type": "string",
@@ -2958,9 +2984,10 @@
     "/v1/Protected/Files/{globalId}": {
       "get": {
         "tags": [
-          "FileProtected"
+          "FileVersion1Protected"
         ],
         "summary": " (Auth policies: AuthorizationPermissionAttribute;ProtectedFileRead)",
+        "operationId": "GetFileByGlobalId",
         "parameters": [
           {
             "name": "globalId",
@@ -2972,7 +2999,7 @@
             }
           },
           {
-            "name": "X-FB-CLIENT",
+            "name": "api-client",
             "in": "header",
             "schema": {
               "type": "string",
@@ -3018,9 +3045,10 @@
       },
       "delete": {
         "tags": [
-          "FileProtected"
+          "FileVersion1Protected"
         ],
         "summary": " (Auth policies: AuthorizationPermissionAttribute;ProtectedFileWrite)",
+        "operationId": "DeleteFileByGlobalId",
         "parameters": [
           {
             "name": "globalId",
@@ -3032,7 +3060,7 @@
             }
           },
           {
-            "name": "X-FB-CLIENT",
+            "name": "api-client",
             "in": "header",
             "schema": {
               "type": "string",
@@ -3080,9 +3108,10 @@
     "/v1/Protected/FileVersions": {
       "get": {
         "tags": [
-          "FileVersionProtected"
+          "FileVersionVersion1Protected"
         ],
         "summary": " (Auth policies: AuthorizationPermissionAttribute;ProtectedFileVersionRead)",
+        "operationId": "ListFileVersions",
         "parameters": [
           {
             "name": "File.Exact.Value",
@@ -3497,7 +3526,7 @@
             }
           },
           {
-            "name": "X-FB-CLIENT",
+            "name": "api-client",
             "in": "header",
             "schema": {
               "type": "string",
@@ -3543,9 +3572,10 @@
       },
       "delete": {
         "tags": [
-          "FileVersionProtected"
+          "FileVersionVersion1Protected"
         ],
         "summary": " (Auth policies: AuthorizationPermissionAttribute;ProtectedFileVersionWrite)",
+        "operationId": "DeleteFileVersions",
         "parameters": [
           {
             "name": "ids",
@@ -3558,7 +3588,7 @@
             }
           },
           {
-            "name": "X-FB-CLIENT",
+            "name": "api-client",
             "in": "header",
             "schema": {
               "type": "string",
@@ -3615,9 +3645,10 @@
     "/v1/Protected/FileVersions/{id}": {
       "get": {
         "tags": [
-          "FileVersionProtected"
+          "FileVersionVersion1Protected"
         ],
         "summary": " (Auth policies: AuthorizationPermissionAttribute;ProtectedFileVersionRead)",
+        "operationId": "GetFileVersionById",
         "parameters": [
           {
             "name": "id",
@@ -3629,7 +3660,7 @@
             }
           },
           {
-            "name": "X-FB-CLIENT",
+            "name": "api-client",
             "in": "header",
             "schema": {
               "type": "string",
@@ -3675,9 +3706,10 @@
       },
       "delete": {
         "tags": [
-          "FileVersionProtected"
+          "FileVersionVersion1Protected"
         ],
         "summary": " (Auth policies: AuthorizationPermissionAttribute;ProtectedFileVersionWrite)",
+        "operationId": "DeleteFileVersionById",
         "parameters": [
           {
             "name": "id",
@@ -3689,7 +3721,7 @@
             }
           },
           {
-            "name": "X-FB-CLIENT",
+            "name": "api-client",
             "in": "header",
             "schema": {
               "type": "string",
@@ -3737,9 +3769,10 @@
     "/v1/Protected/FileVersions/{globalId}": {
       "get": {
         "tags": [
-          "FileVersionProtected"
+          "FileVersionVersion1Protected"
         ],
         "summary": " (Auth policies: AuthorizationPermissionAttribute;ProtectedFileVersionRead)",
+        "operationId": "GetFileVersionByGlobalId",
         "parameters": [
           {
             "name": "globalId",
@@ -3751,7 +3784,7 @@
             }
           },
           {
-            "name": "X-FB-CLIENT",
+            "name": "api-client",
             "in": "header",
             "schema": {
               "type": "string",
@@ -3797,9 +3830,10 @@
       },
       "delete": {
         "tags": [
-          "FileVersionProtected"
+          "FileVersionVersion1Protected"
         ],
         "summary": " (Auth policies: AuthorizationPermissionAttribute;ProtectedFileVersionWrite)",
+        "operationId": "DeleteFileVersionByGlobalId",
         "parameters": [
           {
             "name": "globalId",
@@ -3811,7 +3845,7 @@
             }
           },
           {
-            "name": "X-FB-CLIENT",
+            "name": "api-client",
             "in": "header",
             "schema": {
               "type": "string",
@@ -3859,9 +3893,10 @@
     "/v1/Protected/FileVersions/{globalId}/SignedUrl": {
       "get": {
         "tags": [
-          "FileVersionProtected"
+          "FileVersionVersion1Protected"
         ],
         "summary": " (Auth policies: AuthorizationPermissionAttribute;ProtectedFileVersionRead)",
+        "operationId": "GetFileVersionSignedUrl",
         "parameters": [
           {
             "name": "globalId",
@@ -3873,7 +3908,7 @@
             }
           },
           {
-            "name": "X-FB-CLIENT",
+            "name": "api-client",
             "in": "header",
             "schema": {
               "type": "string",
@@ -3963,6 +3998,10 @@
           "logoUrl": {
             "type": "string",
             "nullable": true
+          },
+          "orderIndex": {
+            "type": "integer",
+            "format": "int32"
           }
         },
         "additionalProperties": false
@@ -4138,6 +4177,10 @@
             "type": "string",
             "nullable": true
           },
+          "customUrl": {
+            "type": "string",
+            "nullable": true
+          },
           "entityGlobalID": {
             "type": "string",
             "format": "uuid"
@@ -4303,7 +4346,7 @@
       },
       "UploadedFileDownloadMode": {
         "enum": [
-          "DirectLink",
+          "Direct",
           "Proxy"
         ],
         "type": "string"
@@ -4314,8 +4357,8 @@
         "type": "oauth2",
         "flows": {
           "authorizationCode": {
-            "authorizationUrl": "http://localhost:19999/realms/fb/protocol/openid-connect/auth",
-            "tokenUrl": "http://localhost:19999/realms/fb/protocol/openid-connect/token",
+            "authorizationUrl": "http://localhost:19413/realms/fab/protocol/openid-connect/auth",
+            "tokenUrl": "http://localhost:19413/realms/fab/protocol/openid-connect/token",
             "scopes": {
               "openid": "OpenID Connect",
               "profile": "User Profile",
@@ -4337,16 +4380,16 @@
   ],
   "tags": [
     {
-      "name": "BankEnterpriseProtected"
+      "name": "BankEnterpriseVersion1Protected"
     },
     {
-      "name": "FilePatternProtected"
+      "name": "FilePatternVersion1Protected"
     },
     {
-      "name": "FileProtected"
+      "name": "FileVersion1Protected"
     },
     {
-      "name": "FileVersionProtected"
+      "name": "FileVersionVersion1Protected"
     }
   ]
 }

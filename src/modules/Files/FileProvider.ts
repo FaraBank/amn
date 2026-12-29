@@ -1,14 +1,14 @@
 import type { DataProvider, RaRecord, GetOneParams, GetOneResult, DeleteParams, DeleteManyParams, CreateParams, UpdateParams, GetListParams, QueryFunctionContext } from "react-admin";
-import { V1ProtectedFilesPostRequest, V1ProtectedFilesGetRequest, CompareWithTextOperators, FileProtectedApi } from "../../api/gen/pro";
+import { UploadFileRequest, ListFilesRequest, CompareWithTextOperators, FileVersion1ProtectedApi } from "../../api/gen/pro";
 import { remoteConnectionConfig } from '../../RemoteConnectionConfig'
 import { Update } from "vite/types/hmrPayload.js";
 
-const api = new FileProtectedApi(remoteConnectionConfig);
+const api = new FileVersion1ProtectedApi(remoteConnectionConfig);
 
 export const FileProvider = {
 	getList: async (params: GetListParams & QueryFunctionContext) => {
 		console.log(params);
-		var theParams: V1ProtectedFilesGetRequest = {};
+		var theParams: ListFilesRequest = {};
 		if (params.pagination) {
 			theParams = { index: params.pagination?.page, size: params.pagination?.perPage, ...theParams };
 		}
@@ -19,7 +19,7 @@ export const FileProvider = {
 			theParams = { patternExactValue: params.filter.Pattern , ...theParams };
 		}
 		console.log(theParams);
-		const result = await api.v1ProtectedFilesGet(theParams);
+		const result = await api.listFiles(theParams);
 		return {
 			data: (result.items?.map((item) => ({ ...item, id: item.globalID })) as unknown as any[]) ?? [],
 			total: result.count ?? 0,
@@ -27,7 +27,7 @@ export const FileProvider = {
 	},
 
 	getOne: async <RecordType extends RaRecord = any>(params: GetOneParams<RecordType>): Promise<GetOneResult<RecordType>> => {
-		const result = await api.v1ProtectedFilesGlobalIdGet({
+		const result = await api.getFileByGlobalId({
 			globalId: String(params.id),
 		});
 
@@ -48,13 +48,13 @@ export const FileProvider = {
 	create: async <RecordType extends RaRecord = any>(params: CreateParams) => {
 		console.log(params.data.File);
 		console.log(params.data.File?.rawFile);
-		var persistParams: V1ProtectedFilesPostRequest = {
+		var persistParams: UploadFileRequest = {
 			globalID: undefined,
 			entityGlobalID: params.data.EntityGlobalID,
 			patternKey: params.data.PatternKey,
 			file: params.data.File.rawFile,
 		};
-		var persisted = await api.v1ProtectedFilesPost(persistParams)
+		var persisted = await api.uploadFile(persistParams)
 		return {
 			data: {
 				id: persisted.globalID,
@@ -64,7 +64,7 @@ export const FileProvider = {
 	},
 	updateMany: async () => ({ data: [] }),
 	delete: async <RecordType extends RaRecord = any>({ id, previousData }: DeleteParams<RecordType>) => {
-		const result = await api.v1ProtectedFilesGlobalIdDelete({ globalId: String(id) });
+		const result = await api.deleteFileByGlobalId({ globalId: String(id) });
 
 		return {
 			data: {
@@ -74,7 +74,7 @@ export const FileProvider = {
 		};
 	},
 	deleteMany: async <RecordType extends RaRecord = any>({ ids }: DeleteManyParams<RecordType>) => {
-		var result = await api.v1ProtectedFilesDelete({
+		var result = await api.deleteFiles({
 			ids: ids.map(String),
 		});
 		return { data: ids };

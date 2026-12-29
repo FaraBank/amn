@@ -1,13 +1,13 @@
 import type { DataProvider, RaRecord, GetOneParams, GetOneResult, DeleteParams, DeleteManyParams, CreateParams, UpdateParams, GetListParams, QueryFunctionContext } from "react-admin";
-import { CompareWithTextOperators, Configuration, FilePatternProtectedApi, FilePatternProtectedParam, UploadedFileDownloadMode, V1ProtectedFilePatternsGetRequest } from "./../../api/gen/pro";
+import { CompareWithTextOperators, Configuration, FilePatternVersion1ProtectedApi, FilePatternProtectedParam, UploadedFileDownloadMode, ListFilePatternsRequest } from "./../../api/gen/pro";
 import { remoteConnectionConfig } from './../../RemoteConnectionConfig'
 
-const api = new FilePatternProtectedApi(remoteConnectionConfig);
+const api = new FilePatternVersion1ProtectedApi(remoteConnectionConfig);
 
 export const FilePatternProvider = {
 	getList: async (params: GetListParams & QueryFunctionContext) => {
 		console.log(params);
-		var theParams: V1ProtectedFilePatternsGetRequest = {};
+		var theParams: ListFilePatternsRequest = {};
 		if (params.pagination) {
 			theParams = { index: params.pagination?.page, size: params.pagination?.perPage, ...theParams };
 		}
@@ -21,7 +21,7 @@ export const FilePatternProvider = {
 			theParams = { globalIDExactValue: params.filter.GlobalID, ...theParams };
 		}
 		console.log(theParams);
-		const result = await api.v1ProtectedFilePatternsGet(theParams);
+		const result = await api.listFilePatterns(theParams);
 		return {
 			data: (result.items?.map((item) => ({ ...item, id: item.globalID })) as unknown as any[]) ?? [],
 			total: result.count ?? 0,
@@ -29,7 +29,7 @@ export const FilePatternProvider = {
 	},
 
 	getOne: async <RecordType extends RaRecord = any>(params: GetOneParams<RecordType>): Promise<GetOneResult<RecordType>> => {
-		const result = await api.v1ProtectedFilePatternsGlobalIdGet({
+		const result = await api.getFilePatternByGlobalId({
 			globalId: String(params.id),
 		});
 
@@ -57,7 +57,7 @@ export const FilePatternProvider = {
 			maxLength: params.data.maxLength,
 			authorizationExpression: params.data.authorizationExpression ? params.data.authorizationExpression : "",
 		};
-		var persisted = await api.v1ProtectedFilePatternsPost({ filePatternProtectedParam: persistParams })
+		var persisted = await api.persistFilePattern({ filePatternProtectedParam: persistParams })
 		return {
 			data: {
 				id: persisted.globalID,
@@ -75,7 +75,7 @@ export const FilePatternProvider = {
 			maxLength: params.data.maxLength,
 			authorizationExpression: params.data.authorizationExpression,
 		};
-		var persisted = await api.v1ProtectedFilePatternsPost({ filePatternProtectedParam: persistParams })
+		var persisted = await api.persistFilePattern({ filePatternProtectedParam: persistParams })
 		return {
 			data: {
 				id: persisted.globalID,
@@ -85,7 +85,7 @@ export const FilePatternProvider = {
 	},
 	updateMany: async () => ({ data: [] }),
 	delete: async <RecordType extends RaRecord = any>({ id, previousData }: DeleteParams<RecordType>) => {
-		const result = await api.v1ProtectedFilePatternsGlobalIdDelete({ globalId: String(id) });
+		const result = await api.deleteFilePatternByGlobalId({ globalId: String(id) });
 
 		return {
 			data: {
@@ -95,7 +95,7 @@ export const FilePatternProvider = {
 		};
 	},
 	deleteMany: async <RecordType extends RaRecord = any>({ ids }: DeleteManyParams<RecordType>) => {
-		var result = await api.v1ProtectedFilePatternsDelete({
+		var result = await api.deleteFilePatterns({
 			ids: ids.map(String),
 		});
 		return { data: ids };

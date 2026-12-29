@@ -2,10 +2,10 @@ import { DataTable, List, DeleteButton, BulkDeleteButton, FunctionField, TextInp
 import { Link } from 'react-router-dom';
 import { BulkDeleteButtonX } from '../../shared/BulkDeleteButtonX'
 import { FileVersionProvider } from './FileVersionProvider'
-import { FileVersionProtectedApi } from "../../api/gen/pro";
+import { FileVersionVersion1ProtectedApi } from "../../api/gen/pro";
 import { remoteConnectionConfig } from './../../RemoteConnectionConfig'
 
-const api = new FileVersionProtectedApi(remoteConnectionConfig);
+const api = new FileVersionVersion1ProtectedApi(remoteConnectionConfig);
 
 const FileVersionFilters = [
 	<TextInput source="GlobalID" label="Global ID" />,
@@ -21,7 +21,7 @@ const DownloadField = () => (
                     e.preventDefault();
 
                     const response =
-                        await api.v1ProtectedFileVersionsGlobalIdSignedUrlGet({
+                        await api.getFileVersionSignedUrl({
                             globalId: record.id,
                         });
 

@@ -1,16 +1,24 @@
-$envNames = @( & (Join-Path (Join-Path (Split-Path -Parent $PSScriptRoot) "scripts") "env.ps1") -Repo $PSScriptRoot )
-$fabTag = & (Join-Path (Join-Path (Split-Path -Parent $PSScriptRoot) "scripts") "tag.ps1") -Repo $PSScriptRoot
+$scripts = Join-Path (Split-Path -Parent $PSScriptRoot) "scripts"
+$savedEnv = [Environment]::GetEnvironmentVariables()
 
-echo $fabTag
+try {
+	$envNames = @( & (Join-Path $scripts "env.ps1") -Repo $PSScriptRoot )
+	$fabTag = & (Join-Path $scripts "tag.ps1") -Repo $PSScriptRoot
 
-$buildArgs = @()
-foreach ($name in $envNames) {
-	if ([string]::IsNullOrWhiteSpace($name)) {
-		continue
+	echo $fabTag
+
+	$buildArgs = @()
+	foreach ($name in $envNames) {
+		if ([string]::IsNullOrWhiteSpace($name)) {
+			continue
+		}
+
+		$buildArgs += "--build-arg"
+		$buildArgs += $name
 	}
 
-	$buildArgs += "--build-arg"
-	$buildArgs += $name
+	docker build --load @buildArgs -t "ghcr.io/farabank/amn-local:$fabTag" -f ./Dockerfile ./
 }
-
-docker build --load @buildArgs -t "ghcr.io/farabank/amn-local:$fabTag" -f ./Dockerfile ./
+finally {
+	& (Join-Path $scripts "restore-env.ps1") -Saved $savedEnv
+}
