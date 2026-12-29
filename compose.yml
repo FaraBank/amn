@@ -1,0 +1,230 @@
+# Host ports are 194NN. NN is the service, as described in svc-fab/compose.yml.
+# The other images come from svc-fab. Start this stack with recompose.ps1.
+services:
+  fab_amn:
+    image: ghcr.io/farabank/amn-local:${FAB_TAG}
+    build:
+      context: .
+      args:
+        ND_VER: ${ND_VER}
+        NX_VER: ${NX_VER}
+        OG_VER: ${OG_VER}
+    container_name: fab__amn__amn
+    hostname: fab-amn
+    restart: always
+    environment:
+      FAB_AUTH_REALM_URL: http://localhost:19413/realms/fab
+      FAB_API_URL: http://localhost:19400
+    ports:
+      - "19492:80"
+    depends_on:
+      fab_api:
+        condition: service_healthy
+
+  fab_api:
+    image: ghcr.io/farabank/api-go:${FAB_TAG}
+    hostname: fab-api
+    container_name: fab__amn__api
+    restart: always
+    environment:
+      CorsConfig__Origins__0: http://localhost:5173
+      CorsConfig__Origins__1: http://localhost:19492
+      CorsConfig__Origins__2: http://localhost:19402
+      OAuth2Config__PublicRealmUrl: http://localhost:19413/realms/fab
+      OAuth2Config__Issuers__0: http://localhost:19413/realms/fab
+      StorageConfig__publicUrl: http://localhost:19414
+    secrets:
+      - pg_fab_dml_api_password
+      - pg_fab_ddl_fw_password
+    depends_on:
+      pgdb:
+        condition: service_healthy
+      oseg:
+        condition: service_healthy
+    ports:
+      - "19490:8080"
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "curl -s -o /dev/null -w '%{http_code}' http://localhost:8080/health | grep -qE '^(200|401)$'",
+        ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  nginx:
+    image: ghcr.io/farabank/nginx-go:${FAB_TAG}
+    container_name: fab__amn__nginx
+    hostname: fab-nginx
+    restart: always
+    secrets:
+      - source: cloudflare_api_token
+        target: /etc/cloudflare.token
+    volumes:
+      - ltse_keys_vl:/etc/letsencrypt
+      - ltse_libs_vl:/var/lib/letsencrypt
+    ports:
+      - "19400:8000"
+      - "19402:8002"
+      - "19413:8013"
+      - "19414:8014"
+    depends_on:
+      - sw-s3
+      - kckc
+      - fab_api
+      - fab_amn
+
+  sw-mt:
+    image: chrislusf/seaweedfs:latest
+    container_name: fab__amn__sw_master
+    hostname: fab-sw-master
+    command: master
+
+  sw-vl:
+    image: chrislusf/seaweedfs:latest
+    container_name: fab__amn__sw_volume
+    hostname: fab-sw-volume
+    command: volume -mserver=sw-mt:9333 -dir=/data
+    depends_on:
+      - sw-mt
+    volumes:
+      - sw_vl:/data
+
+  sw-fl:
+    image: chrislusf/seaweedfs:latest
+    container_name: fab__amn__sw_filer
+    hostname: fab-sw-filer
+    command: filer -master=sw-mt:9333
+    depends_on:
+      - sw-mt
+
+  sw-s3:
+    image: chrislusf/seaweedfs:latest
+    container_name: fab__amn__sw_s3
+    hostname: fab-sw-s3
+    command: s3 -filer=sw-fl:8888
+    environment:
+      - AWS_ACCESS_KEY_ID=FILE_S3_KEY
+      - AWS_SECRET_ACCESS_KEY=SECRET33
+    depends_on:
+      - sw-fl
+
+  pgdb:
+    image: ghcr.io/farabank/pgxdb-go:${FAB_TAG}
+    environment:
+      POSTGRES_PASSWORD_FILE: /run/secrets/pg_password
+    secrets:
+      - pg_password
+      - pg_fab_owner_password
+      - pg_fab_ddl_fw_password
+      - pg_fab_dml_api_password
+      - pg_kc_owner_password
+    container_name: fab__amn__pg_eg
+    restart: always
+    volumes:
+      - fab_pg:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pg -d fab"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  pgui:
+    image: ghcr.io/farabank/pgxui-go:${FAB_TAG}
+    secrets:
+      - pgadmin_password
+      - pg_password
+      - pg_fab_owner_password
+      - pg_fab_ddl_fw_password
+      - pg_fab_dml_api_password
+      - pg_kc_owner_password
+    container_name: fab__amn__pg_mg
+    hostname: pg-mg
+    restart: always
+    ports:
+      - "19484:80"
+    depends_on:
+      pgdb:
+        condition: service_healthy
+
+  kckc:
+    image: ghcr.io/farabank/kcxkc-go:${FAB_TAG}
+    secrets:
+      - pg_kc_owner_password
+      - kc_admin_password
+    container_name: fab__amn__kc_eg
+    hostname: kc
+    restart: always
+    ports:
+      - "19483:8080"
+    depends_on:
+      pgdb:
+        condition: service_healthy
+
+  oseg:
+    image: ghcr.io/farabank/osxeg-go:${FAB_TAG}
+    secrets:
+      - opensearch_password
+    container_name: fab__amn__os_eg
+    restart: always
+    ports:
+      - "19485:9200"
+      - "19486:9600"
+    depends_on:
+      pgdb:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - |
+          pw=$$(tr -d '\r\n' < /run/secrets/opensearch_password)
+          curl -fsS -u "admin:$$pw" -k https://localhost:9200
+      interval: 30s
+      timeout: 10s
+      retries: 12
+      start_period: 60s
+
+  osui:
+    image: ghcr.io/farabank/osxui-go:${FAB_TAG}
+    secrets:
+      - opensearch_password
+    container_name: fab__amn__os_ui
+    restart: always
+    ports:
+      - "19487:5601"
+    depends_on:
+      oseg:
+        condition: service_healthy
+
+volumes:
+  fab_pg:
+    name: fab__amn__pg
+  sw_vl:
+    name: fab__amn__sw_vl
+  ltse_keys_vl:
+    name: fab__amn__ltse_keys_vl
+  ltse_libs_vl:
+    name: fab__amn__ltse_libs_vl
+
+# Development passwords, shared with svc-fab so that they match its images.
+secrets:
+  pg_password:
+    file: ${FAB_SECRETS_DIR:-../svc-fab/_secrets}/pg_password
+  pg_fab_owner_password:
+    file: ${FAB_SECRETS_DIR:-../svc-fab/_secrets}/pg_fab_owner_password
+  pg_fab_ddl_fw_password:
+    file: ${FAB_SECRETS_DIR:-../svc-fab/_secrets}/pg_fab_ddl_fw_password
+  pg_fab_dml_api_password:
+    file: ${FAB_SECRETS_DIR:-../svc-fab/_secrets}/pg_fab_dml_api_password
+  pg_kc_owner_password:
+    file: ${FAB_SECRETS_DIR:-../svc-fab/_secrets}/pg_kc_owner_password
+  pgadmin_password:
+    file: ${FAB_SECRETS_DIR:-../svc-fab/_secrets}/pgadmin_password
+  kc_admin_password:
+    file: ${FAB_SECRETS_DIR:-../svc-fab/_secrets}/kc_admin_password
+  opensearch_password:
+    file: ${FAB_SECRETS_DIR:-../svc-fab/_secrets}/opensearch_password
+  cloudflare_api_token:
+    file: ${FAB_SECRETS_DIR:-../svc-fab/_secrets}/cloudflare_api_token
