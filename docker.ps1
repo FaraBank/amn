@@ -1,33 +1,24 @@
-# On main, TAG is "main". Otherwise use the TAG environment variable, then docker.tag.
-$branch = "$(git -C $PSScriptRoot branch --show-current)".Trim()
+$scripts = Join-Path (Split-Path -Parent $PSScriptRoot) "scripts"
+$savedEnv = [Environment]::GetEnvironmentVariables()
 
-if ($branch -eq "main") {
-    $tag = "main"
+try {
+	$envNames = @( & (Join-Path $scripts "env.ps1") -Repo $PSScriptRoot )
+	$fabTag = & (Join-Path $scripts "tag.ps1") -Repo $PSScriptRoot
+
+	echo $fabTag
+
+	$buildArgs = @()
+	foreach ($name in $envNames) {
+		if ([string]::IsNullOrWhiteSpace($name)) {
+			continue
+		}
+
+		$buildArgs += "--build-arg"
+		$buildArgs += $name
+	}
+
+	docker build --load @buildArgs -t "ghcr.io/farabank/amn-local:$fabTag" -f ./Dockerfile ./
 }
-elseif (-not [string]::IsNullOrWhiteSpace($env:TAG)) {
-    $tag = $env:TAG.Trim()
+finally {
+	& (Join-Path $scripts "env.restore.ps1") -Saved $savedEnv
 }
-else {
-    $tagFile = Join-Path $PSScriptRoot "docker.tag"
-    $tagLine = $null
-    if (Test-Path -LiteralPath $tagFile) {
-        $tagLine = Get-Content -LiteralPath $tagFile | Where-Object { $_ -match '^\s*TAG\s*=' } | Select-Object -First 1
-    }
-
-    $tag = if ($tagLine) { ($tagLine -replace '^\s*TAG\s*=\s*', '').Trim().Trim('"').Trim("'") } else { "" }
-
-    if ([string]::IsNullOrWhiteSpace($tag)) {
-        throw "TAG is not set. Set the TAG environment variable or add TAG to docker.tag."
-    }
-}
-
-$env:TAG = $tag
-$env:FB_AP_VER = $tag
-Write-Host "TAG: $tag"
-
-
-if ([string]::IsNullOrWhiteSpace($tag)) {
-    throw "TAG is not set in docker.tag"
-}
-
-docker build -t "ghcr.io/farabank/admin-local:$tag" ./

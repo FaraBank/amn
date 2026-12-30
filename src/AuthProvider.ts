@@ -21,8 +21,8 @@ const getPermissions = (decoded: KeycloakTokenParsed) => {
 	if (!roles) {
 		return false;
 	}
-	if (roles.includes("admin")) return "admin";
-	if (roles.includes("user")) return "user";
+	if (roles.includes("ADMIN")) return "ADMIN";
+	if (roles.includes("USER")) return "USER";
 	return false;
 };
 

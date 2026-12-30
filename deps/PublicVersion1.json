@@ -2,28 +2,29 @@
   "openapi": "3.0.4",
   "info": {
     "title": "FaraBank Version 1 for Public",
-    "description": "Built at [**Monday, August 17, 2026 8:25:24 AM (UTC)**]. Build hash: [***Unavailable***], Commit hash: [***6e4a8fa***].",
+    "description": "Built at [**Monday, December 28, 2026 7:43:38 PM (UTC)**]. Build hash: [***Unavailable***], Commit hash: [***4791c8c***].",
     "version": "v1/Public"
   },
   "paths": {
-    "/v1/Public/BankAccounts/{id}": {
+    "/v1/Public/BankAccounts/{globalId}": {
       "get": {
         "tags": [
-          "BankAccountsPublic"
+          "BankAccountsVersion1Public"
         ],
         "summary": " (Auth policies: AuthorizationPermissionAttribute;PublicBankAccountRead)",
+        "operationId": "GetBankAccountByGlobalId",
         "parameters": [
           {
-            "name": "id",
+            "name": "globalId",
             "in": "path",
             "required": true,
             "schema": {
-              "type": "integer",
-              "format": "int64"
+              "type": "string",
+              "format": "uuid"
             }
           },
           {
-            "name": "X-FB-CLIENT",
+            "name": "api-client",
             "in": "header",
             "schema": {
               "type": "string",
@@ -37,17 +38,17 @@
             "content": {
               "text/plain": {
                 "schema": {
-                  "$ref": "#/components/schemas/BankAccountOwnerPortable"
+                  "$ref": "#/components/schemas/BankAccountPublicPortable"
                 }
               },
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/BankAccountOwnerPortable"
+                  "$ref": "#/components/schemas/BankAccountPublicPortable"
                 }
               },
               "text/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/BankAccountOwnerPortable"
+                  "$ref": "#/components/schemas/BankAccountPublicPortable"
                 }
               }
             }
@@ -71,12 +72,13 @@
     "/v1/Public/BankAccounts": {
       "post": {
         "tags": [
-          "BankAccountsPublic"
+          "BankAccountsVersion1Public"
         ],
         "summary": " (Auth policies: AuthorizationPermissionAttribute;PublicBankAccountWrite)",
+        "operationId": "PersistBankAccount",
         "parameters": [
           {
-            "name": "X-FB-CLIENT",
+            "name": "api-client",
             "in": "header",
             "schema": {
               "type": "string",
@@ -88,17 +90,17 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/BankAccountOwnerInput"
+                "$ref": "#/components/schemas/BankAccountPublicInput"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/BankAccountOwnerInput"
+                "$ref": "#/components/schemas/BankAccountPublicInput"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/BankAccountOwnerInput"
+                "$ref": "#/components/schemas/BankAccountPublicInput"
               }
             }
           }
@@ -109,17 +111,17 @@
             "content": {
               "text/plain": {
                 "schema": {
-                  "$ref": "#/components/schemas/BankAccountOwnerPortable"
+                  "$ref": "#/components/schemas/BankAccountPublicPortable"
                 }
               },
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/BankAccountOwnerPortable"
+                  "$ref": "#/components/schemas/BankAccountPublicPortable"
                 }
               },
               "text/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/BankAccountOwnerPortable"
+                  "$ref": "#/components/schemas/BankAccountPublicPortable"
                 }
               }
             }
@@ -143,12 +145,13 @@
     "/v1/Public/BankEnterprises": {
       "get": {
         "tags": [
-          "BankEnterprisePublic"
+          "BankEnterpriseVersion1Public"
         ],
         "summary": " (Auth policies: AuthorizationPermissionAttribute;PublicBankEnterpriseRead)",
+        "operationId": "ListBankEnterprises",
         "parameters": [
           {
-            "name": "X-FB-CLIENT",
+            "name": "api-client",
             "in": "header",
             "schema": {
               "type": "string",
@@ -202,14 +205,78 @@
         ]
       }
     },
+    "/v1/Public/Currencies": {
+      "get": {
+        "tags": [
+          "CurrenciesVersion1Public"
+        ],
+        "summary": " (Auth policies: AuthorizationPermissionAttribute;PublicCurrenciesRead)",
+        "operationId": "ListCurrencies",
+        "parameters": [
+          {
+            "name": "api-client",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "default": "SWAGGER#1"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CurrencyPublicPortable"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CurrencyPublicPortable"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CurrencyPublicPortable"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "AuthorizationPermissionAttribute;PublicCurrenciesRead"
+            ]
+          }
+        ]
+      }
+    },
     "/v1/Public/Current/Profile": {
       "get": {
         "tags": [
-          "CurrentPublic"
+          "CurrentVersion1Public"
         ],
+        "operationId": "GetCurrentProfile",
         "parameters": [
           {
-            "name": "X-FB-CLIENT",
+            "name": "api-client",
             "in": "header",
             "schema": {
               "type": "string",
@@ -244,12 +311,13 @@
     "/v1/Public/Files": {
       "post": {
         "tags": [
-          "FilePublic"
+          "FileVersion1Public"
         ],
         "summary": " (Auth policies: AuthorizationPermissionAttribute;PublicFileUpload)",
+        "operationId": "UploadFile",
         "parameters": [
           {
-            "name": "X-FB-CLIENT",
+            "name": "api-client",
             "in": "header",
             "schema": {
               "type": "string",
@@ -344,8 +412,9 @@
     "/v1/Public/Files/{globalId}": {
       "get": {
         "tags": [
-          "FilePublic"
+          "FileVersion1Public"
         ],
+        "operationId": "StreamFile",
         "parameters": [
           {
             "name": "globalId",
@@ -357,7 +426,7 @@
             }
           },
           {
-            "name": "X-FB-CLIENT",
+            "name": "api-client",
             "in": "header",
             "schema": {
               "type": "string",
@@ -371,52 +440,189 @@
           }
         }
       }
+    },
+    "/v1/Public/Transactions": {
+      "post": {
+        "tags": [
+          "TransactionVersion1Public"
+        ],
+        "summary": " (Auth policies: AuthorizationPermissionAttribute;PublicTransactionCreate)",
+        "operationId": "CreateTransaction",
+        "parameters": [
+          {
+            "name": "api-client",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "default": "SWAGGER#1"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "GlobalId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "Amount": {
+                    "type": "number",
+                    "format": "double"
+                  },
+                  "BackAccountGlobalId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "OriginalAmount": {
+                    "type": "number",
+                    "format": "double"
+                  },
+                  "OriginalCurrency": {
+                    "type": "string"
+                  },
+                  "Source": {
+                    "$ref": "#/components/schemas/TransactionSource"
+                  },
+                  "References": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/TransactionReferenceCreatePublicInput"
+                    }
+                  },
+                  "Initiated": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "Completed": {
+                    "type": "string",
+                    "format": "date-time"
+                  }
+                }
+              },
+              "encoding": {
+                "GlobalId": {
+                  "style": "form"
+                },
+                "Amount": {
+                  "style": "form"
+                },
+                "BackAccountGlobalId": {
+                  "style": "form"
+                },
+                "OriginalAmount": {
+                  "style": "form"
+                },
+                "OriginalCurrency": {
+                  "style": "form"
+                },
+                "Source": {
+                  "style": "form"
+                },
+                "References": {
+                  "style": "form"
+                },
+                "Initiated": {
+                  "style": "form"
+                },
+                "Completed": {
+                  "style": "form"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/TransactionPublicPortable"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TransactionPublicPortable"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TransactionPublicPortable"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "AuthorizationPermissionAttribute;PublicTransactionCreate"
+            ]
+          }
+        ]
+      }
     }
   },
   "components": {
     "schemas": {
-      "BankAccountOwnerInput": {
+      "BankAccountPublicInput": {
         "type": "object",
         "properties": {
           "globalID": {
             "type": "string",
-            "description": "Unique identifier for the bank account.",
             "format": "uuid",
             "nullable": true
           },
-          "name": {
+          "ownerGlobalID": {
             "type": "string",
-            "description": "Can be null.",
-            "nullable": true
-          },
-          "number": {
-            "type": "string",
-            "description": "Bank internal account number.",
-            "nullable": true
-          },
-          "customerID": {
-            "type": "string",
-            "description": "CustomerID of account.",
-            "nullable": true
-          },
-          "iban": {
-            "type": "string",
-            "description": "Bank Account number.",
+            "format": "uuid",
             "nullable": true
           },
           "bankEnterpriseGlobalID": {
             "type": "string",
-            "description": "Bank that holds the account.",
             "format": "uuid"
           },
+          "iban": {
+            "type": "string",
+            "nullable": true
+          },
           "currency": {
-            "$ref": "#/components/schemas/Currency"
+            "type": "string",
+            "nullable": true
+          },
+          "helperName": {
+            "type": "string",
+            "nullable": true
+          },
+          "holderName": {
+            "type": "string",
+            "nullable": true
+          },
+          "number": {
+            "type": "string",
+            "nullable": true
+          },
+          "customerID": {
+            "type": "string",
+            "nullable": true
+          },
+          "comment": {
+            "type": "string",
+            "nullable": true
           }
         },
-        "additionalProperties": false,
-        "description": "Used to create new Bank object."
+        "additionalProperties": false
       },
-      "BankAccountOwnerPortable": {
+      "BankAccountPublicPortable": {
         "type": "object",
         "properties": {
           "globalID": {
@@ -433,9 +639,14 @@
             "$ref": "#/components/schemas/Instant"
           },
           "currency": {
-            "$ref": "#/components/schemas/Currency"
+            "type": "string",
+            "nullable": true
           },
-          "name": {
+          "helperName": {
+            "type": "string",
+            "nullable": true
+          },
+          "holderName": {
             "type": "string",
             "nullable": true
           },
@@ -465,6 +676,10 @@
           "comment": {
             "type": "string",
             "nullable": true
+          },
+          "bankEnterpriseGlobalID": {
+            "type": "string",
+            "format": "uuid"
           }
         },
         "additionalProperties": false
@@ -487,18 +702,43 @@
           "logo": {
             "type": "string",
             "nullable": true
+          },
+          "orderIndex": {
+            "type": "integer",
+            "format": "int32"
           }
         },
         "additionalProperties": false
       },
-      "Currency": {
-        "enum": [
-          "IRR",
-          "USD",
-          "EUR",
-          "GBP"
-        ],
-        "type": "string"
+      "CurrencyPublicPortable": {
+        "type": "object",
+        "properties": {
+          "globalID": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "flag": {
+            "type": "string",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "key": {
+            "type": "string",
+            "nullable": true
+          },
+          "symbol": {
+            "type": "string",
+            "nullable": true
+          },
+          "orderIndex": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
       },
       "FilePublicPortable": {
         "type": "object",
@@ -577,6 +817,76 @@
           }
         },
         "additionalProperties": false
+      },
+      "TransactionPublicPortable": {
+        "type": "object",
+        "properties": {
+          "globalId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "amount": {
+            "type": "number",
+            "format": "double"
+          },
+          "backAccountGlobalId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "originalAmount": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "originalCurrency": {
+            "type": "string",
+            "nullable": true
+          },
+          "initiated": {
+            "$ref": "#/components/schemas/Instant"
+          },
+          "completed": {
+            "$ref": "#/components/schemas/Instant"
+          },
+          "source": {
+            "$ref": "#/components/schemas/TransactionSource"
+          },
+          "references": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TransactionReferenceCreatePublicInput"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "TransactionReferenceCreatePublicInput": {
+        "type": "object",
+        "properties": {
+          "globalId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "label": {
+            "type": "string",
+            "nullable": true
+          },
+          "reference": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "TransactionSource": {
+        "enum": [
+          "User",
+          "Payamak",
+          "Statement"
+        ],
+        "type": "string"
       }
     },
     "securitySchemes": {
@@ -584,8 +894,8 @@
         "type": "oauth2",
         "flows": {
           "authorizationCode": {
-            "authorizationUrl": "http://localhost:19999/realms/fb/protocol/openid-connect/auth",
-            "tokenUrl": "http://localhost:19999/realms/fb/protocol/openid-connect/token",
+            "authorizationUrl": "http://localhost:19413/realms/fab/protocol/openid-connect/auth",
+            "tokenUrl": "http://localhost:19413/realms/fab/protocol/openid-connect/token",
             "scopes": {
               "openid": "OpenID Connect",
               "profile": "User Profile",
@@ -607,16 +917,22 @@
   ],
   "tags": [
     {
-      "name": "BankAccountsPublic"
+      "name": "BankAccountsVersion1Public"
     },
     {
-      "name": "BankEnterprisePublic"
+      "name": "BankEnterpriseVersion1Public"
     },
     {
-      "name": "CurrentPublic"
+      "name": "CurrenciesVersion1Public"
     },
     {
-      "name": "FilePublic"
+      "name": "CurrentVersion1Public"
+    },
+    {
+      "name": "FileVersion1Public"
+    },
+    {
+      "name": "TransactionVersion1Public"
     }
   ]
 }

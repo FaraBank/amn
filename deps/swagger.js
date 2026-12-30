@@ -8,7 +8,9 @@ if (!swaggerName) {
     process.exit(1);
 }
 
-const url = `http://localhost:10000/swagger/Version1${swaggerName}/swagger.json`;
+// The API of the api-fab Docker stack, unless FAB_API_URL points to another one.
+const apiUrl = (process.env.FAB_API_URL ?? "http://localhost:19390").replace(/\/+$/, "");
+const url = `${apiUrl}/swagger/Version1${swaggerName}/swagger.json`;
 const output = path.resolve(
     `deps/${swaggerName}Version1.json`
 );

@@ -1,6 +1,7 @@
 import { loadEnv, type Connect, type Plugin } from "vite";
+import { keycloakFromRealmUrl } from "./keycloakRealmUrl";
 
-const requiredEnvNames = ["KC_URL", "KC_REALM", "API_BASE"] as const;
+const requiredEnvNames = ["FAB_AUTH_REALM_URL", "FAB_API_URL"] as const;
 
 function requireEnv(mode: string, root: string) {
 	const env = loadEnv(mode, root, "");
@@ -11,10 +12,12 @@ function requireEnv(mode: string, root: string) {
 		);
 	}
 
+	const keycloak = keycloakFromRealmUrl(env.FAB_AUTH_REALM_URL);
+
 	return {
-		KC_URL: env.KC_URL.trim(),
-		KC_REALM: env.KC_REALM.trim(),
-		API_BASE: env.API_BASE.trim(),
+		KC_URL: keycloak.url,
+		KC_REALM: keycloak.realm,
+		FAB_API_URL: env.FAB_API_URL.trim(),
 	};
 }
 

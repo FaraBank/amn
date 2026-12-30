@@ -26,3 +26,6 @@ obj/
 *.lscache
 *.DotSettings.user
 node_modules/*
+
+
+dist/*
